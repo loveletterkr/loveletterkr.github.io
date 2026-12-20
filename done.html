@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>신청 완료 · 러브레터 게임</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+:root{--wine:#b8354c;--ink:#2e2320;--muted:#7a6a66;--paper:#fffaf4;--line:#eedfd8}
+*{box-sizing:border-box}
+body{margin:0;background:#f6efe6;color:var(--ink);font-family:"Noto Sans KR",sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 18px}
+.card{width:100%;max-width:400px;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:30px 22px 24px;text-align:center;box-shadow:0 12px 34px rgba(60,30,30,.08)}
+h1{font-family:"Gowun Batang",serif;font-size:26px;margin:0 0 6px}
+.sub{color:var(--muted);font-size:15px;margin:0 0 22px;word-break:keep-all}
+.step{font-size:14px;font-weight:700;color:var(--wine);margin:0 0 8px}
+.msg{display:block;font-size:24px;font-weight:800;background:#fff;border:2px dashed #e3b9c2;border-radius:16px;padding:16px 10px;margin:0 0 16px;user-select:all}
+.go{display:block;width:100%;border:0;background:#fee500;color:#191919;font-weight:800;font-size:18px;border-radius:999px;padding:16px 0;cursor:pointer;font-family:inherit}
+.ok{display:none;margin:10px 0 0;font-size:14px;color:var(--wine);font-weight:700}
+.alt{display:block;margin:14px 0 0;color:var(--muted);font-size:13px}
+.alt a{color:var(--muted)}
+.next{margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--line);text-align:left;font-size:14px;color:var(--muted);line-height:1.8}
+.next b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>신청 완료! 💌</h1>
+  <p class="sub">마지막 한 단계만 남았어요.<br>카톡 채널에 아래 메시지를 보내 주시면 캐릭터 시안을 보내 드려요.</p>
+  <p class="step">보낼 메시지</p>
+  <span class="msg" id="msg">시안</span>
+  <button class="go" id="go" type="button">메시지 복사하고 카톡 열기</button>
+  <p class="ok" id="ok">복사됐어요! 카톡 채팅창에 붙여넣기만 하면 돼요.</p>
+  <span class="alt">카톡이 안 열리면 <a href="http://pf.kakao.com/_xaxkTvX/chat" target="_blank" rel="noopener">여기를 눌러 채널로 가기</a></span>
+  <div class="next"><b>다음 순서</b><br>① 캐릭터 시안 확인<br>② 마음에 들면 입금<br>③ 카톡으로 두 분 이야기 들려주기<br>④ 24시간 안에 게임 도착</div>
+</div>
+<script>
+(function(){
+  var KAKAO='http://pf.kakao.com/_xaxkTvX/chat';
+  var q=new URLSearchParams(location.search); var n=(q.get('n')||'').trim().slice(0,20);
+  var text=n?('시안 '+n):'시안'; document.getElementById('msg').textContent=text;
+  function count(){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'kr-done-kakao',title:'완료 화면 카톡 열기',event:true})}catch(e){}}
+  document.getElementById('go').addEventListener('click',function(){
+    var done=function(){document.getElementById('ok').style.display='block';count();setTimeout(function(){location.href=KAKAO},600)};
+    try{navigator.clipboard.writeText(text).then(done,done)}catch(e){done()}
+  });
+})();
+</script>
+<script data-goatcounter="https://loveletterkr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

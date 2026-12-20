@@ -3,9 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>러브레터 게임 · 게임으로 보내는 러브레터</title>
-<meta name="description" content="두 분의 이야기로 만드는 세상에 하나뿐인 웹게임. 크리스마스 특가 9,900원(~12/24) · 입금 후 24시간 안에 카톡 전달.">
+<meta name="description" content="두 분의 이야기로 만드는 세상에 하나뿐인 웹게임. 캐릭터 시안을 먼저 받아 보고, 이야기를 들려주시면 24시간 안에 카톡으로 전달해요.">
 <meta property="og:title" content="게임으로 보내는 러브레터 💌">
-<meta property="og:description" content="두 분의 이야기로 만드는 웹게임 · 크리스마스 특가 9,900원 · 24시간 안에 카톡 전달">
+<meta property="og:description" content="두 분의 이야기로 만드는 웹게임 · 시안 먼저 · 24시간 안에 카톡 전달">
 <meta property="og:image" content="https://loveletterkr.github.io/img/og.jpg">
 <meta property="og:url" content="https://loveletterkr.github.io/">
 <meta property="og:type" content="website">
@@ -48,7 +48,7 @@ h1{font-family:"Gowun Batang",serif;font-weight:700;font-size:clamp(32px,6vw,50p
 .cover{background:#fff;padding:12px 12px 48px;transform:rotate(-3deg);box-shadow:0 18px 40px rgba(0,0,0,.35);position:relative;max-width:420px;margin:0 auto}
 .cover img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
 .cover span{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#6a5048;font-family:"Gowun Batang",serif;font-weight:700}
-.cover .ai-tag{position:absolute;left:14px;top:14px;font-style:normal;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:99px}
+
 .cover::after{content:"";position:absolute;right:-14px;top:-14px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,#c2384f 40%,#8e2a3b 41% 46%,transparent 47%)}
 .band{padding:clamp(36px,5vw,64px) max(5vw,18px)}
 .band .in{max-width:880px;margin:0 auto;display:grid;gap:18px}
@@ -120,12 +120,12 @@ footer{padding:22px 18px 40px;text-align:center;font-size:13px;color:var(--muted
     <div>
       <h1>게임으로 보내는<br>러브레터 💌</h1>
       <p>첫 만남, 고백, 가장 감동적이었던 순간. 두 분의 이야기로 만드는 웹게임이에요. 장면마다 그날의 사진이 열리고, 마지막엔 편지가 기다려요.</p>
-      <div class="price"><em>🎄 크리스마스 특가 ~12/24</em><s>29,900원</s><b>9,900원</b></div>
+      <div class="price" id="pXmas"><em>🎄 크리스마스 특가 ~12/25</em><s>29,900원</s><b>9,900원</b></div><div class="price" id="pReg" hidden><b>14,900원</b></div>
       <p class="free-note">💌 신청은 무료예요. <b>캐릭터 시안을 먼저 받아 보고</b> 마음에 들면 그때 결제하시면 돼요.</p>
 <div class="cta two"><div class="opt2"><a class="btn main" href="https://tally.so/r/4akDkX?src=top" target="_blank" rel="noopener" data-goatcounter-click="kr-apply-top" data-goatcounter-title="신청하기 (top)">신청하기 📝</a></div><div class="opt2"><a class="btn sub" href="http://pf.kakao.com/_xaxkTvX/chat" target="_blank" rel="noopener" data-goatcounter-click="kr-ask-top" data-goatcounter-title="문의하기 (top)">문의하기 💬</a></div></div>
     </div>
     <div class="art" aria-hidden="true">
-      <div class="cover"><img src="img/cover.jpg" alt="샘플 커플 사진 (AI 연출)"><span>우리의 첫 크리스마스</span><em class="ai-tag">AI 연출 샘플</em></div>
+      <div class="cover"><img src="img/cover.jpg" alt="샘플 커플 사진 (AI 연출)"><span>우리의 첫 크리스마스</span></div>
     </div>
   </div>
 </section>
@@ -177,7 +177,7 @@ footer{padding:22px 18px 40px;text-align:center;font-size:13px;color:var(--muted
 
 <section class="band" style="padding-top:0"><div class="in">
   <h2>진행 순서</h2>
-  <p class="samples-hint">옆으로 넘겨 보세요 →</p><div class="flow"><div class="fc"><div class="ft"><em>1</em><b>신청서 제출 (무료)</b><span>이름, 사귄 날, 선물 목적, 사진(선택)만 넣으면 끝</span></div><div class="fv"><img src="img/flow1.jpg" alt="신청서 제출 (무료) 화면" loading="lazy"></div></div><div class="fc"><div class="ft"><em>2</em><b>"시안 이름" 보내기</b><span>버튼 한 번이면 메시지가 복사되고 카톡이 열려요</span></div><div class="fv"><img src="img/flow2.jpg" alt="카톡으로 "시안 이름" 보내기 화면" loading="lazy"></div></div><div class="fc"><div class="ft"><em>3</em><b>시안 보고 입금</b><span>마음에 들면 안내받은 계좌로 9,900원 입금 (크리스마스 특가)</span></div><div class="fv"><img src="img/flow3.jpg" alt="시안 보고 입금 화면" loading="lazy"></div></div><div class="fc"><div class="ft"><em>4</em><b>우리 이야기 들려주기</b><span>카톡으로 질문을 하나씩 드려요. 첫 만남 → 고백 → 감동 순간 → 편지 키워드</span></div><div class="fv"><img src="img/flow4.jpg" alt="우리 이야기 들려주기 화면" loading="lazy"></div></div><div class="fc"><div class="ft"><em>5</em><b>24시간 안에 게임 도착</b><span>이야기를 받은 뒤 24시간 안에 링크와 비밀번호 전달</span></div><div class="fv"><img src="img/flow5.jpg" alt="24시간 안에 게임 도착 화면" loading="lazy"></div></div><div class="fc"><div class="ft"><em>6</em><b>수정 1회 무료</b><span>잘못된 장면도, 더 넣고 싶은 설정도 말씀만 하세요</span></div><div class="fv"><img src="img/flow6.jpg" alt="수정 1회 무료 화면" loading="lazy"></div></div><div class="fc"><div class="ft"><em>7</em><b>확정하면 바로 삭제</b><span>사진·이야기는 즉시 지우고, 지운 화면을 보내 드려요</span></div><div class="fv"><img src="img/flow7.jpg" alt="확정하면 바로 삭제 화면" loading="lazy"></div></div></div>
+  <p class="samples-hint">옆으로 넘겨 보세요 →</p><div class="flow"><div class="fc"><div class="ft"><em>1</em><b>신청서 제출 (무료)</b><span>이름, 사귄 날, 선물 목적, 사진(선택)만 넣으면 끝</span></div><div class="fv"><img src="img/flow1.jpg" alt="신청서 제출 (무료) 화면" loading="lazy"></div></div><div class="fc"><div class="ft"><em>2</em><b>"시안 이름" 보내기</b><span>버튼 한 번이면 메시지가 복사되고 카톡이 열려요</span></div><div class="fv"><img src="img/flow2.jpg" alt="카톡으로 "시안 이름" 보내기 화면" loading="lazy"></div></div><div class="fc"><div class="ft"><em>3</em><b>시안 보고 입금</b><span>마음에 들면 안내받은 계좌로 <span id="pStep">9,900원 입금 (크리스마스 특가)</span></span></div><div class="fv"><img src="img/flow3.jpg" alt="시안 보고 입금 화면" loading="lazy"></div></div><div class="fc"><div class="ft"><em>4</em><b>우리 이야기 들려주기</b><span>카톡으로 질문을 하나씩 드려요. 첫 만남 → 고백 → 감동 순간 → 편지 키워드</span></div><div class="fv"><img src="img/flow4.jpg" alt="우리 이야기 들려주기 화면" loading="lazy"></div></div><div class="fc"><div class="ft"><em>5</em><b>24시간 안에 게임 도착</b><span>이야기를 받은 뒤 24시간 안에 링크와 비밀번호 전달</span></div><div class="fv"><img src="img/flow5.jpg" alt="24시간 안에 게임 도착 화면" loading="lazy"></div></div><div class="fc"><div class="ft"><em>6</em><b>수정 1회 무료</b><span>잘못된 장면도, 더 넣고 싶은 설정도 말씀만 하세요</span></div><div class="fv"><img src="img/flow6.jpg" alt="수정 1회 무료 화면" loading="lazy"></div></div><div class="fc"><div class="ft"><em>7</em><b>확정하면 바로 삭제</b><span>사진·이야기는 즉시 지우고, 지운 화면을 보내 드려요</span></div><div class="fv"><img src="img/flow7.jpg" alt="확정하면 바로 삭제 화면" loading="lazy"></div></div></div>
   <div class="ansim"><h3>안심하고 맡기세요</h3><div class="ar"><em>1</em><div><b>진짜 경험에서 시작했어요</b><span>게임을 선물 받은 감동으로 만든 서비스예요</span></div></div><div class="ar"><em>2</em><div><b>카톡으로 세심하게 상담해요</b><span>나눈 이야기를 게임 스토리에 그대로 담아요</span></div></div><div class="ar"><em>3</em><div><b>24시간 안에 완성</b><span>이야기를 받은 뒤 하루면 게임이 도착해요</span></div></div><div class="ar"><em>4</em><div><b>수정 1회 무료</b><span>잘못된 장면도, 더 넣고 싶은 설정도 OK</span></div></div><div class="ar"><em>5</em><div><b>개인정보는 바로 삭제</b><span>게임 확정 즉시 지우고 인증해 드려요</span></div></div></div><p class="lead">링크에는 사귄 날 4자리 비밀번호가 걸려서<br>두 분만 열 수 있어요.</p>
 </div></section>
 
@@ -185,7 +185,7 @@ footer{padding:22px 18px 40px;text-align:center;font-size:13px;color:var(--muted
   <h2>타사 유사 서비스 비교</h2>
   <p class="samples-hint">옆으로 넘겨 비교해 보세요 →</p>
   <div class="cmps">
-    <div class="cc me"><div class="v"><img src="img/cmp_game.jpg" alt="러브레터 게임 실제 플레이 화면"></div><div class="t"><span class="badge">러브레터 게임 💌</span><b>우리 이야기로 만든 게임</b><span>제작 24시간 · 수정 1회</span><em>9,900원</em><span>크리스마스 특가 (~12/24)</span></div></div>
+    <div class="cc me"><div class="v"><img src="img/cmp_game.jpg" alt="러브레터 게임 실제 플레이 화면"></div><div class="t"><span class="badge">러브레터 게임 💌</span><b>우리 이야기로 만든 게임</b><span>제작 24시간 · 수정 1회</span><em id="pCmp">9,900원</em><span id="pCmpNote">크리스마스 특가 (~12/25)</span></div></div>
     <div class="cc"><div class="v cap"><img src="img/cmp_c.jpg" alt="맞춤형 웹게임 제작 판매 페이지 (판매자 정보 가림)" loading="lazy"></div><div class="t"><b>결혼식·돌잔치 맞춤 웹게임</b><span>제작 10일 · 수정 1회</span><em>690,000원</em></div></div>
     <div class="cc"><div class="v cap"><img src="img/cmp_a.jpg" alt="AI 프로포즈 영상 판매 페이지 (판매자 정보 가림)" loading="lazy"></div><div class="t"><b>AI 커스텀 프로포즈 영상</b><span>제작 3일 · 수정 2회</span><em>150,000원</em></div></div>
   </div>
@@ -224,4 +224,5 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.goatco
 })();
 </script>
 <script data-goatcounter="https://loveletterkr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(function(){try{if(Date.now()>=Date.parse('2026-12-26T00:00:00+09:00')){var g=function(i){return document.getElementById(i)};g('pXmas').hidden=true;g('pReg').hidden=false;g('pStep').textContent='14,900원 입금';g('pCmp').textContent='14,900원';g('pCmpNote').textContent='';}}catch(e){}})();</script>
 </body></html>

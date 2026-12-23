@@ -1450,9 +1450,16 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.goatco
 </html>
 
 <script>
-(function(){document.querySelectorAll('a[data-prefill]').forEach(function(x){x.href='/?src=gift';x.removeAttribute('target')});
-var t=document.getElementById('bMakeTop');if(t)t.style.display='none';var m=document.getElementById('bMake');if(m)m.textContent='우리 커플도 만들어 보기 💌';
-var sb=document.getElementById('ctaSub');if(sb)sb.textContent='카톡 대화로 만드는 우리만의 추억 퀴즈';
-var n=document.getElementById('nudge');if(n)n.remove();})();
+(function(){var me=new URLSearchParams(location.search).get('me'),B=(typeof GAME!=='undefined'&&GAME.B)||'연인',pw=(typeof GAME!=='undefined'&&GAME.password)||'',oid=window.LL_OID||'';
+var link=location.origin+'/make/ep/?v=3&full=1&oid='+oid;
+var m=document.getElementById('bMake'),sb=document.getElementById('ctaSub'),t=document.getElementById('bMakeTop');if(t)t.style.display='none';
+var n=document.getElementById('nudge');if(n)n.remove();
+if(me&&m){m.textContent=B+'에게 공유하기 💌';m.removeAttribute('href');m.style.cursor='pointer';
+  if(sb)sb.textContent='링크와 비밀번호가 함께 보내져요';
+  m.onclick=function(e){e.preventDefault();var txt=B+'에게 주는 우리의 2026 💌\n'+link+(pw?'\n비밀번호: '+pw:'');
+    if(navigator.share){navigator.share({title:'우리의 2026',text:txt}).catch(function(){})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){m.textContent='복사했어요! 카톡에 붙여넣기 💌'})}else prompt('복사해서 보내 주세요',txt)}}
+else{document.querySelectorAll('a[data-prefill]').forEach(function(x){x.href='/?src=gift';x.removeAttribute('target')});
+  if(m)m.textContent='나도 소중한 사람에게 만들어 주기 💌';if(sb)sb.textContent='카톡 대화로 만드는 우리만의 추억 퀴즈'}})();
 </script>
 </body></html>

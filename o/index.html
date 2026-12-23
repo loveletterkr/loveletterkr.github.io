@@ -57,14 +57,14 @@ function render(D){var st=D.status==='making'?'paid':D.status,s=ST.indexOf(st);i
     h+='<div class="box"><h2>첫 번째 추억이 열렸어요 🎮</h2><p>올해 두 분의 추억으로 만든 첫 번째 퀴즈예요. 먼저 해 보세요.</p>'+
       (D.preview?'<a class="btn wine" href="'+esc(D.preview)+'" data-g="preview-open">첫 번째 추억 해 보기</a>':'')+
       (D.pw?'<p style="margin-top:10px">비밀번호 <span class="oid">'+esc(D.pw)+'</span></p>':'')+'</div>';
-    h+='<div class="box"><h2>완성해서 선물하기 💌</h2><p>남은 추억 2가지와 마지막 편지까지 채워서, '+esc(D.b||'연인')+' 님만 열 수 있는 비밀번호 링크로 보내 드려요. 보내기 전에 마음에 안 드는 장면은 한 번 고쳐 드려요. ('+esc(P.price)+')<br>결제 화면의 <b>연락처</b>에는 주문할 때 적은 휴대폰 번호를 넣어 주세요.</p>'+
-      (P.url?'<a class="btn" id="pay" href="'+esc(P.url)+'" target="_blank" rel="noopener">선물로 완성하기</a>':'<p><b>결제 링크를 준비하고 있어요.</b></p>')+
+    h+='<div class="box"><h2>완성해서 선물하기 💌</h2><p>남은 추억 2가지와 마지막 편지까지 채워서, '+esc(D.b||'연인')+' 님만 열 수 있는 비밀번호 링크로 보내 드려요. 보내기 전에 마음에 안 드는 장면은 한 번 고쳐 드려요. ('+esc(P.price)+')</p>'+
+      (window.LL_API?'<a class="btn" id="pay" href="'+window.LL_API+'/pay?oid='+id+'">선물로 완성하기</a>':'<p><b>결제 링크를 준비하고 있어요.</b></p>')+
       '<p style="margin-top:10px">확인되면 전체 게임이 이 페이지에 열려요.</p>'+
       '<a class="btn ghost" href="'+fix+'&ok=0" data-g="preview-fix">캐릭터나 내용을 바꾸고 싶어요</a></div>'}
   if(st==='paid')h+='<div class="box"><h2>결제가 확인됐어요 🙏</h2><p>나머지 이야기와 마지막 편지를 만들고 있어요. '+(D.eta?esc(D.eta)+'까지 ':'24시간 안에 ')+'이 페이지와 이메일로 보내 드려요.</p>'+(D.preview?'<a class="btn ghost" href="'+esc(D.preview)+'" target="_blank" rel="noopener">첫 번째 추억 다시 보기</a>':'')+'</div>';
   if(st==='done'){h+='<div class="box"><h2>완성됐어요! 🎮💌</h2>'+
       '<p>'+esc(D.b||'연인')+' 님께 아래 링크와 비밀번호만 보내 주세요. 마지막 편지까지 꼭 끝까지 해 보라고 전해 주세요!</p>'+
-      '<a class="btn wine" href="'+esc(D.game)+'" target="_blank" rel="noopener" data-g="game-open">게임 열기</a>'+
+      '<a class="btn wine" href="'+esc(D.mine||D.game)+'" data-g="game-open">완성본 먼저 해 보기</a>'+
       (D.pw?'<p style="margin-top:12px">비밀번호 <span class="oid">'+esc(D.pw)+'</span></p>':'')+
       '<button class="btn ghost" id="share">링크·비밀번호 함께 복사</button>'+
       '<p style="margin-top:12px">바꾸고 싶은 부분이 있으면 1회 무료로 고쳐 드려요.</p><a class="btn ghost" href="'+fix+'&ok=edit">수정 요청하기</a>'+
@@ -86,7 +86,7 @@ Promise.all([cs.digest('SHA-256',E.encode('f:'+id)),cs.digest('SHA-256',E.encode
   fetch(API+'/preview?oid='+id).then(function(r){return r.json()}).then(function(w){
     if(w.a&&!D.a){D.a=w.a;D.b=w.b}
     var dm=(w.d||'').match(/^\d{4}-(\d{2})-(\d{2})$/);
-    if(w.done){D.status='done';D.game=location.origin+'/make/ep/?v=3&full=1&oid='+id;D.pw=dm?dm[1]+dm[2]:'';D.preview='/make/ep/?oid='+id;return render(D)}
+    if(w.done){D.status='done';D.game=location.origin+'/make/ep/?v=3&full=1&oid='+id;D.mine=location.origin+'/make/ep/?v=3&full=1&me=1&oid='+id;D.pw=dm?dm[1]+dm[2]:'';D.preview='/make/ep/?oid='+id;return render(D)}
     if(w.paid){D.status='paid';render(D);fetch(API+'/full?oid='+id,{method:'POST'}).then(function(){setTimeout(function(){location.reload()},1500)});return}
     if(w.status==='ready'){D.status='preview';D.preview='/make/ep/?oid='+id}
     else if(w.status==='queued'||w.status==='working'){D.status='received';D.auto=true}

@@ -167,7 +167,7 @@ const GAME = (() => {
     return [{ type: 'episode', no, theme: '2026 추억 퀴즈', title: S.title || ('추억 ' + no), date: S.when || '' }, { type: 'scene', bg: bgk, cast: both }].concat(ls).concat([
       { type: 'memory', host: A, q: S.quiz.q, options: op.map(o => o[1]), answer: op.findIndex(o => o[2]), right: S.quiz.reveal || '맞아, 기억하는구나!', wrong: '음… 다시 생각해 봐!', photo: 'none.jpg', caption: S.place || S.when || '', photoBg: bgk, photoCast: both }]);
   };
-  const F = D.full, all = [E].concat(F.scenes || []);
+  const F = D.full, dk = S => { const m = String(S.when || '').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/); return m ? m[1] + m[2].padStart(2, '0') + m[3].padStart(2, '0') : '9'; }, all = [E].concat(F.scenes || []).sort((x, y) => dk(x).localeCompare(dk(y)));
   const script = [].concat(...all.map((S, k) => mk(S, k + 1))).concat([
     { type: 'letter', text: F.letter, from: '— ' + A, button: '다 읽었어', bg: bg },
     { type: 'final', lines: ['2026년,', wa(A) + ' ' + B + '의 추억 3가지 💌'] },
@@ -1455,7 +1455,7 @@ window.addEventListener('load',function(){setTimeout(function(){if(window.goatco
 var link=location.origin+'/make/ep/?v=3&full=1&oid='+oid;
 var m=document.getElementById('bMake'),sb=document.getElementById('ctaSub'),t=document.getElementById('bMakeTop');if(t)t.style.display='none';
 var n=document.getElementById('nudge');if(n)n.remove();
-if(me&&m){m.textContent=B+'에게 공유하기 💌';m.removeAttribute('href');m.style.cursor='pointer';
+if(me&&m){var rv=document.createElement('a');rv.className='opt';rv.href='/o/#'+oid;rv.textContent='✏️ 1회 무료 수정 요청하기';rv.style.marginTop='8px';rv.addEventListener('click',function(e){e.stopPropagation()});var sbx=document.getElementById('ctaSub');if(sbx&&sbx.parentNode)sbx.parentNode.insertBefore(rv,sbx.nextSibling);m.textContent=B+'에게 공유하기 💌';m.removeAttribute('href');m.style.cursor='pointer';
   if(sb)sb.textContent='링크와 비밀번호가 함께 보내져요';
   m.onclick=function(e){e.preventDefault();var txt=B+'에게 주는 우리의 2026 💌\n'+link+(pw?'\n비밀번호: '+pw:'');
     if(navigator.share){navigator.share({title:'우리의 2026',text:txt}).catch(function(){})}

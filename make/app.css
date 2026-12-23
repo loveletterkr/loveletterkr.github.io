@@ -67,3 +67,5 @@ textarea:focus{border-color:var(--wine)}
 .sample{width:100%;max-height:420px;object-fit:contain;border-radius:14px;display:block;margin:6px 0 10px;background:#fbefeb}
 .banner{background:#173a2c;color:#fff;border-radius:16px;padding:14px 16px;margin:14px 0 4px;font-size:15px}
 h1,h2,h3,p,label,span{word-break:keep-all}
+
+.pbar{height:10px;border-radius:99px;background:#f1e4e8;overflow:hidden;margin:14px 0 6px}.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c98b9b,#7b3f5e);border-radius:99px;transition:width .5s}.pct{font-size:14px}

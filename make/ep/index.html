@@ -14,6 +14,7 @@
   <div class="pair" id="pair"><img src="../presets/f2.webp" alt=""><img src="../presets/m3.webp" alt=""></div>
   <h1 id="h">두 분 게임을 만들고 있어요<span class="dots" id="dots"></span></h1>
   <p class="hint" id="msg">올해 대화에서 가장 소중했던 순간 TOP 3를 고르고 있어요.</p>
+  <div class="pbar" style="width:min(320px,80vw);margin:18px auto 6px"><i id="pbi"></i></div><p class="pct" id="pct" style="margin:0 0 12px">0%</p>
   <a class="btn ghost" id="back" href="/o/" style="display:none">내 주문으로 돌아가기</a>
 </div>
 <script>
@@ -22,11 +23,12 @@ var QS=new URLSearchParams(location.search),FULL=QS.get('full')==='1',oid=(QS.ge
 if(FULL){document.getElementById('h').innerHTML='두 사람의 2026년을 여는 중<span class="dots" id="dots"></span>';document.getElementById('msg').textContent='잠시만요, 곧 열려요 💌'}
 var n=0,dt=document.getElementById('dots');setInterval(function(){n=(n+1)%4;dt.textContent='.'.repeat(n)},400);
 document.getElementById('back').href='/o/#'+oid;
+var t0=Date.now(),TT=FULL?20:30;window._pt=setInterval(function(){var e=(Date.now()-t0)/1000,v=Math.min(97,Math.round(100*(1-Math.exp(-e/TT))));document.getElementById('pbi').style.width=v+'%';document.getElementById('pct').textContent=v+'%'},400);
 var MSG=['올해 대화에서 가장 소중했던 순간 TOP 3를 고르고 있어요.','둘만 아는 작은 디테일로 퀴즈를 만들고 있어요.','사진을 보고 두 분 캐릭터를 그리고 있어요. 1분쯤 걸려요.','장면을 꾸미고 있어요. 거의 다 됐어요!'],mi=0;
 if(!FULL)setInterval(function(){mi=(mi+1)%MSG.length;document.getElementById('msg').textContent=MSG[mi]},6000);
 function fail(t){document.getElementById('h').textContent=t;document.getElementById('msg').textContent='잠시 뒤 \'내 주문\' 페이지에서 다시 열어 주세요. 이메일로도 알려 드릴게요.';document.getElementById('back').style.display='block'}
 if(!oid||!API){fail('게임을 준비하고 있어요');return}
-function open_(d){try{sessionStorage.setItem((FULL?'ll-full-':'ll-ep-')+oid,JSON.stringify(d))}catch(e){}location.replace('../play/'+(FULL?'full':'ep')+'.html?v=3'+(QS.get('me')?'&me=1':'')+'&oid='+oid)}
+function open_(d){try{clearInterval(window._pt);document.getElementById('pbi').style.width='100%';document.getElementById('pct').textContent='100%'}catch(e){}try{sessionStorage.setItem((FULL?'ll-full-':'ll-ep-')+oid,JSON.stringify(d))}catch(e){}location.replace('../play/'+(FULL?'full':'ep')+'.html?v=3'+(QS.get('me')?'&me=1':'')+'&oid='+oid)}
 /* 사진 캐릭터: 마젠타 배경 지우고 왼쪽/오른쪽으로 나눈다 */
 function half(src,x0,x1){var W=x1-x0,H=src.height,c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d');g.drawImage(src,x0,0,W,H,0,0,W,H);
   var im=g.getImageData(0,0,W,H),p=im.data,minx=W,miny=H,maxx=-1,maxy=-1;

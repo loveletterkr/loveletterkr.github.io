@@ -155,7 +155,7 @@ const GAME = (() => {
   const both = [[A, 'left'], [B, 'right']];
   let PC = {}; try { PC = JSON.parse(sessionStorage.getItem('ll-ch-' + oid) || '{}'); } catch (e) {}
   const ch = (k, w) => PC[w] ? ({ img: PC[w], gender: k[0], h: 1.02, hair: '#3d3542', iris: '#7a5a50', top: '#eee', topType: 'shirt', hairStyle: 'long' }) : ({ img: '../presets/' + k + '.webp', gender: k[0], h: k[0] === 'f' ? 0.96 : 1.06, hair: '#3d3542', iris: '#7a5a50', top: '#eee', topType: 'shirt', hairStyle: 'long' });
-  const E = D.ep, BG = ['hangang', 'bookclub', 'cvs', 'xmas', 'cafe', 'campus', 'office', 'street'];
+  const E = D.ep, BG = ['hangang', 'bookclub', 'cvs', 'xmas', 'cafe', 'campus', 'office', 'street', 'home', 'kitchen', 'restaurant', 'pocha', 'park', 'beach', 'mountain', 'amusement', 'movie', 'karaoke', 'travel', 'subway', 'snow', 'hospital'];
   const bg = (BG.indexOf(E.bg) >= 0 ? E.bg : 'cafe') + '0';
   const bgImages = {}; BG.forEach(b => { bgImages[b + '0'] = 'bg/' + b + '_empty.jpg'; });
   const who = w => w === 'A' ? A : w === 'B' ? B : null;

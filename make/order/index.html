@@ -84,7 +84,7 @@ S.mode='kakao';var cur=0;
 function path(){return PATHS[S.mode]||PATHS.kakao}
 function total(){return OFF+path().length-1+TP}
 function counter(){var n=OFF+cur+1;if(all[path()[cur]].querySelector('.tfbox'))n+=tpage-1;
-  document.getElementById('bar').style.width=Math.round(n/total()*100)+'%';document.getElementById('cnt').textContent=n+' / '+total()}
+  document.getElementById('bar').style.width=Math.round(n/total()*100)+'%';document.getElementById('cnt').textContent=''}
 function show(i){var P=path(),k=P[i];cur=i;tpage=1;Object.keys(all).forEach(function(x){all[x].classList.toggle('on',x===k)});
   document.getElementById('back').classList.add('on');counter();
   gc('order-'+S.mode+'-'+(i+1)+'-'+k,'주문 '+k);

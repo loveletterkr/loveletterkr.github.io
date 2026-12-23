@@ -73,7 +73,7 @@ function render(D){var st=D.status==='making'?'paid':D.status,s=ST.indexOf(st);i
   M.querySelectorAll('[data-g]').forEach(function(a){a.addEventListener('click',function(){gc('order-'+a.dataset.g,a.textContent)})});
   var p=document.getElementById('pay');if(p)p.addEventListener('click',function(){gc('order-pay','결제하기 클릭')});
   var rb=document.getElementById('rvB');if(rb)rb.onclick=function(){var t=document.getElementById('rvT').value.trim(),m=document.getElementById('rvM');if(t.length<2){m.textContent='바꾸고 싶은 내용을 적어 주세요.';return}
-    if(!confirm('이대로 수정할까요? 무료 수정은 1회예요.'))return;rb.disabled=true;rb.textContent='고치는 중… (30초 정도)';gc('order-revise','수정 요청');
+    if(!rb.dataset.ok){rb.dataset.ok=1;rb.textContent='이대로 고칠게요 (무료 1회) ✓';m.textContent='한 번 더 누르면 바로 반영돼요.';return}rb.disabled=true;rb.textContent='고치는 중… (30초 정도)';gc('order-revise','수정 요청');
     fetch(window.LL_API+'/revise?oid='+id,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:t})}).then(function(r){return r.json()}).then(function(j){
       if(j.ok){try{sessionStorage.removeItem('ll-full-'+id)}catch(e){}m.textContent='✓ 반영됐어요! '+(j.summary||'')+' 완성본을 다시 열어 확인해 보세요.';rb.textContent='반영 완료';D.rev=1;D.revSum=j.summary}
       else{rb.disabled=false;rb.textContent='수정 반영하기';m.textContent=j.error==='used'?'무료 수정은 이미 사용했어요.':j.error==='busy'?'지금 고치고 있어요. 잠시 후 새로고침해 주세요.':'잠시 후 다시 시도해 주세요.'}}).catch(function(){rb.disabled=false;rb.textContent='수정 반영하기';m.textContent='잠시 후 다시 시도해 주세요.'})};
@@ -91,7 +91,7 @@ Promise.all([cs.digest('SHA-256',E.encode('f:'+id)),cs.digest('SHA-256',E.encode
   fetch(API+'/preview?oid='+id).then(function(r){return r.json()}).then(function(w){
     if(w.a&&!D.a){D.a=w.a;D.b=w.b}
     var dm=(w.d||'').match(/^\d{4}-(\d{2})-(\d{2})$/);
-    if(w.done){D.status='done';D.game=location.origin+'/make/ep/?v=3&full=1&oid='+id;D.mine=location.origin+'/make/ep/?v=3&full=1&me=1&oid='+id;D.pw=dm?dm[1]+dm[2]:'';D.preview='/make/ep/?oid='+id;D.rev=w.rev;D.revMax=w.revMax;D.revSum=w.revSum;return render(D)}
+    if(w.done){D.status='done';D.game=location.origin+'/make/ep/?v=3&full=1&oid='+id;D.mine=location.origin+'/make/ep/?v=3&full=1&me=1&oid='+id;D.pw=dm?dm[1]+dm[2]:'';D.preview='/make/ep/?oid='+id;D.rev=w.rev;D.revMax=w.revMax;D.revSum=w.revSum;D.deleted=w.deleted;return render(D)}
     if(w.paid){D.status='paid';render(D);fetch(API+'/full?oid='+id,{method:'POST'}).then(function(){setTimeout(function(){location.reload()},1500)});return}
     if(w.status==='ready'){D.status='preview';D.preview='/make/ep/?oid='+id}
     else if(w.status==='queued'||w.status==='working'){D.status='received';D.auto=true}

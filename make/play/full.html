@@ -170,7 +170,7 @@ const GAME = (() => {
   const script = [].concat(...all.map((S, k) => mk(S, k + 1))).concat([
     { type: 'letter', text: F.letter, from: '— ' + A, button: '다 읽었어', bg: (BG.indexOf(E.bg) >= 0 ? E.bg : 'cafe') + '0' },
     { type: 'final', lines: ['2026년,', wa(A) + ' ' + B + '의 추억 3가지 💌'] },
-    { type: 'credits', big: '내년에도 같이 💌', lines: ['Made for ' + B, 'from ' + A, dateTxt ? dateTxt + ' — 처음 사귄 날부터' : ''] },
+    { type: 'credits', big: '내년에도 같이 💌', lines: ['Made for ' + B, 'from ' + A, dateTxt ? dateTxt + ({gf:1,bf:1,wife:1,husband:1,fiance:1,crush:1}[D.who] || !D.who ? ' — 처음 사귄 날부터' : ' — 우리의 날') : ''] },
   ]);
   return {
     A, B, saveKey: 'loveletter-full-' + oid, music: 'cheer', password: d ? d[2] + d[3] : '',

@@ -74,6 +74,12 @@ input:focus{border-color:var(--wine)}
       <button class="opt" data-v="husband" data-g="m"><span class="e">💍</span>남편</button>
       <button class="opt" data-v="fiance" data-g=""><span class="e">💐</span>예비 신랑·신부</button>
       <button class="opt" data-v="crush" data-g=""><span class="e">🌱</span>썸·짝사랑</button>
+      <button class="opt" data-v="mom" data-g="f"><span class="e">👩</span>엄마</button>
+      <button class="opt" data-v="dad" data-g="m"><span class="e">👨</span>아빠</button>
+      <button class="opt" data-v="friend" data-g=""><span class="e">🤝</span>친구</button>
+      <button class="opt" data-v="boss" data-g=""><span class="e">💼</span>직장 상사</button>
+      <button class="opt" data-v="coworker" data-g=""><span class="e">☕</span>직장 동료</button>
+      <button class="opt" data-v="family" data-g=""><span class="e">🏠</span>다른 가족</button>
     </div>
   </section>
 
@@ -97,14 +103,14 @@ input:focus{border-color:var(--wine)}
     <h1>두 사람 이름을 알려 주세요</h1>
     <p class="hint">게임 속에서 이렇게 불러요. 애칭도 좋아요.</p>
     <label for="a">내 이름</label><input id="a" maxlength="10" placeholder="예: 민재" autocomplete="off">
-    <label for="b">연인 이름</label><input id="b" maxlength="10" placeholder="예: 도현" autocomplete="off" enterkeyhint="next">
+    <label for="b" id="bLab">연인 이름</label><input id="b" maxlength="10" placeholder="예: 도현" autocomplete="off" enterkeyhint="next">
     <button class="next" id="nNames" disabled>다음</button>
   </section>
 
   <!-- 4 -->
   <section class="step" data-k="d">
-    <h1>사귀기 시작한 날은요?</h1>
-    <p class="hint">게임 첫 화면에 들어가요. 완성된 게임의 비밀번호도 이 날짜가 돼요.</p>
+    <h1 id="hD">사귀기 시작한 날은요?</h1>
+    <p class="hint" id="pD">게임 첫 화면에 들어가요. 완성된 게임의 비밀번호도 이 날짜가 돼요.</p>
     <input id="d" type="date" max="2026-12-31">
     <button class="next" id="nDate" disabled>다음</button>
     <button class="skip" id="sDate">잘 모르겠어요, 건너뛸게요</button>
@@ -157,6 +163,9 @@ function show(i){steps.forEach(function(s,j){s.classList.toggle('on',j===i)});cu
   document.getElementById('bar').style.width=Math.round((i+1)/TOT*100)+'%';
   document.getElementById('cnt').textContent=i<N?(i+1)+' / '+TOT:'';
   var k=steps[i].dataset.k; gc('make-step-'+(i+1)+'-'+k,'미리보기 만들기 '+(i+1)+'단계');
+  var COUP={gf:1,bf:1,wife:1,husband:1,fiance:1,crush:1},cp=!S.to||COUP[S.to];
+  if(k==='names'){document.getElementById('bLab').textContent=cp?'연인 이름':'받는 분 이름 (부르는 이름)'}
+  if(k==='d'){document.getElementById('hD').textContent=cp?'사귀기 시작한 날은요?':'기억하고 싶은 날이 있나요?';document.getElementById('pD').textContent=cp?'게임 첫 화면에 들어가요. 완성된 게임의 비밀번호도 이 날짜가 돼요.':'처음 만난 날이나 생일처럼 둘에게 의미 있는 날이요. 완성된 게임의 비밀번호가 이 날짜가 돼요.'}
   if(k==='names')setTimeout(function(){document.getElementById(S.a?'b':'a').focus()},250);
   window.scrollTo(0,0);}
 function go(){show(cur+1)}

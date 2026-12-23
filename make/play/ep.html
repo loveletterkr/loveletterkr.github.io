@@ -174,7 +174,7 @@ const GAME = (() => {
     ].concat(lines).concat([
       { type: 'memory', host: A, q: E.quiz.q, options: opts.map(o => o[1]), answer: opts.findIndex(o => o[2]), right: E.quiz.reveal || '맞아, 기억하는구나!', wrong: '음… 다시 생각해 봐!', photo: 'none.jpg', caption: E.place || '' , photoBg: bg, photoCast: both },
       { type: 'final', lines: ['🔒 ' + B + (has(B) ? '이' : '가') + ' 아직 못 본 추억', ((E.top3 || []).slice(1).map((t, k) => '추억 ' + (k + 2) + ' · ' + t.title).concat(['그리고 마지막 편지 💌'])).join('\n')] },
-      { type: 'credits', big: B + '에게 보내기 전에,', lines: ['Made for ' + B, 'from ' + A, dateTxt ? dateTxt + ' — 처음 사귄 날부터' : ''] },
+      { type: 'credits', big: B + '에게 보내기 전에,', lines: ['Made for ' + B, 'from ' + A, dateTxt ? dateTxt + ({gf:1,bf:1,wife:1,husband:1,fiance:1,crush:1}[D.who] || !D.who ? ' — 처음 사귄 날부터' : ' — 우리의 날') : ''] },
     ]),
   };
 })();

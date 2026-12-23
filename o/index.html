@@ -85,6 +85,9 @@ Promise.all([cs.digest('SHA-256',E.encode('f:'+id)),cs.digest('SHA-256',E.encode
   render(D);
   fetch(API+'/preview?oid='+id).then(function(r){return r.json()}).then(function(w){
     if(w.a&&!D.a){D.a=w.a;D.b=w.b}
+    var dm=(w.d||'').match(/^\d{4}-(\d{2})-(\d{2})$/);
+    if(w.done){D.status='done';D.game=location.origin+'/make/ep/?full=1&oid='+id;D.pw=dm?dm[1]+dm[2]:'';D.preview='/make/ep/?oid='+id;return render(D)}
+    if(w.paid){D.status='paid';render(D);fetch(API+'/full?oid='+id,{method:'POST'}).then(function(){setTimeout(function(){location.reload()},1500)});return}
     if(w.status==='ready'){D.status='preview';D.preview='/make/ep/?oid='+id}
     else if(w.status==='queued'||w.status==='working'){D.status='received';D.auto=true}
     render(D)}).catch(function(){})});

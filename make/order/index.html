@@ -13,6 +13,28 @@
 <div class="app">
   <div class="top"><button class="back" id="back">← 뒤로</button><div class="bar"><i id="bar"></i></div><div class="cnt" id="cnt"></div></div>
 
+  <section class="step" data-k="how">
+    <h1>남은 이야기는<br>카톡 대화로 채워요 💬</h1>
+    <p class="hint">두 분 카톡 대화를 올려 주시면 그 안에서 <b>소중했던 순간</b>을 골라 장면과 퀴즈로 만들어요. 따로 쓸 필요가 없어요.</p>
+    <div class="box" style="margin-bottom:12px">
+      <div class="tabs" id="osTabs"><button class="tab on" data-os="ios">아이폰</button><button class="tab" data-os="and">안드로이드</button><button class="tab" data-os="pc">PC</button></div>
+      <p data-os="ios">연인과의 대화방 → 오른쪽 위 <b>≡</b> → 아래 <b>⚙︎ 설정</b> → <b>대화 내용 내보내기</b> → <b>텍스트만 보내기</b> → <b>'파일'에 저장</b></p>
+      <p data-os="and" hidden>연인과의 대화방 → 오른쪽 위 <b>≡</b> → 아래 <b>⚙︎ 설정</b> → <b>대화 내용 내보내기</b> → <b>텍스트만 보내기</b> → <b>기기에 저장</b></p>
+      <p data-os="pc" hidden>연인과의 대화방 → 오른쪽 위 <b>≡</b> → <b>대화 내용</b> → <b>대화 내보내기</b> → .txt로 저장</p>
+      <p style="margin:0">🔒 게임에 넣을 장면만 골라 쓰고, 파일은 게임이 완성되면 바로 삭제해요.</p>
+    </div>
+    <button class="next" id="goKakao">대화 파일 준비됐어요</button>
+    <button class="skip" id="goManual">카톡 말고 직접 적을게요</button>
+  </section>
+
+  <section class="step" data-k="must">
+    <h1>꼭 넣고 싶은 에피소드가 있나요?</h1>
+    <p class="hint">카톡에 없는 이야기나 꼭 들어갔으면 하는 순간이요. 없으면 건너뛰어도 돼요.</p>
+    <textarea maxlength="600" placeholder="예) 첫 데이트 때 비 와서 편의점에서 우산 하나 사서 같이 쓰고 걸었던 날"></textarea><div class="len"></div>
+    <button class="next" disabled>다음</button>
+    <button class="skip">없어요</button>
+  </section>
+
   <section class="step" data-k="ep1">
     <h1>두 분은 어떻게 처음 만났어요?</h1>
     <p class="hint">언제, 어디서, 어떻게요. 한두 줄이면 충분해요. <b>둘만 아는 작은 디테일</b>(장소, 그날 한 말, 먹은 것)이 있으면 게임 속 기억 퀴즈가 돼요.</p>
@@ -53,7 +75,7 @@
 
   <section class="step" data-k="req">
     <h1>더 넣고 싶은 게 있나요?</h1>
-    <p class="hint">캐릭터 모습(안경, 머리 모양), 반려동물, 둘만의 애칭 같은 거요.</p>
+    <p class="hint">고른 캐릭터에 더하고 싶은 모습(안경, 머리 모양), 반려동물, 둘만의 애칭 같은 거요.</p>
     <textarea maxlength="300" placeholder="예) 우리 강아지 '콩'도 나왔으면 좋겠어요. 저는 안경 써요."></textarea><div class="len"></div>
     <button class="next" disabled>다음</button>
     <button class="skip">없어요</button>
@@ -61,9 +83,9 @@
 
   <section class="step" data-k="send">
     <h1>마지막이에요 💌</h1>
-    <p class="hint">사진은 한 장만, 없어도 돼요. 이메일로 완성 소식을 보내 드려요.</p>
+    <p class="hint" id="sendHint">이메일로 완성 소식을 보내 드려요.</p>
     <div class="price" id="price"></div>
-    <iframe id="tf" title="사진과 이메일" width="100%" height="520" frameborder="0" marginheight="0" marginwidth="0" style="border:0"></iframe>
+    <iframe id="tf" title="대화 파일과 이메일" width="100%" height="520" frameborder="0" marginheight="0" marginwidth="0" style="border:0"></iframe>
   </section>
 
   <div class="foot">러브레터 게임 · 게임으로 보내는 연애편지</div>
@@ -81,38 +103,51 @@ function save(){try{localStorage.setItem('ll-make',JSON.stringify(S))}catch(e){}
 function gc(path,title){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:path,title:title,event:true})}catch(e){}}
 function ro(s){var c=s.charCodeAt(s.length-1)-44032;return c>=0&&c<11172&&c%28?'과':'와'}
 document.getElementById('h3').textContent=S.b+' 님이 해 준 일 중 잊지 못하는 순간은요?';
-var steps=[].slice.call(document.querySelectorAll('.step')),cur=0,N=steps.length;
-function show(i){steps.forEach(function(s,j){s.classList.toggle('on',j===i)});cur=i;
+var all={};[].slice.call(document.querySelectorAll('.step')).forEach(function(st){all[st.dataset.k]=st});
+var PATHS={kakao:['how','must','letter','req','send'],manual:['how','ep1','ep2','ep3','ep4','letter','req','send']};
+S.mode=S.mode||'kakao';var cur=0;
+function path(){return PATHS[S.mode]||PATHS.kakao}
+function show(i){var P=path(),k=P[i];cur=i;Object.keys(all).forEach(function(x){all[x].classList.toggle('on',x===k)});
   document.getElementById('back').classList.add('on');
-  document.getElementById('bar').style.width=Math.round((i+1)/N*100)+'%';
-  document.getElementById('cnt').textContent=(i+1)+' / '+N;
-  var k=steps[i].dataset.k;gc('order-step-'+(i+1)+'-'+k,'주문 '+(i+1)+'단계');
-  var ta=steps[i].querySelector('textarea');if(ta)setTimeout(function(){ta.focus()},250);
+  document.getElementById('bar').style.width=Math.round((i+1)/P.length*100)+'%';
+  document.getElementById('cnt').textContent=(i+1)+' / '+P.length;
+  gc('order-'+S.mode+'-'+(i+1)+'-'+k,'주문 '+k);
+  var ta=all[k].querySelector('textarea');if(ta)setTimeout(function(){ta.focus()},250);
   if(k==='send')loadForm();window.scrollTo(0,0)}
+function next(){show(cur+1)}
 document.getElementById('back').onclick=function(){if(cur>0)show(cur-1);else location.href='../play/?'+new URLSearchParams({a:S.a,b:S.b,d:S.d||'',ca:S.ca,cb:S.cb,p:S.p||'just'})};
-steps.forEach(function(st,i){var k=st.dataset.k,ta=st.querySelector('textarea');if(!ta)return;
+document.getElementById('goKakao').onclick=function(){S.mode='kakao';save();next()};
+document.getElementById('goManual').onclick=function(){S.mode='manual';save();next()};
+document.querySelectorAll('#osTabs .tab').forEach(function(t){t.onclick=function(){document.querySelectorAll('#osTabs .tab').forEach(function(x){x.classList.toggle('on',x===t)});
+  document.querySelectorAll('.box p[data-os]').forEach(function(p){p.hidden=p.dataset.os!==t.dataset.os})}});
+if(/android/i.test(navigator.userAgent))document.querySelector('#osTabs [data-os=and]').click();
+else if(!/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/mobile/i.test(navigator.userAgent))document.querySelector('#osTabs [data-os=pc]').click();
+Object.keys(all).forEach(function(k){var st=all[k],ta=st.querySelector('textarea');if(!ta)return;
   var nx=st.querySelector('.next'),ln=st.querySelector('.len'),sk=st.querySelector('.skip');
   ta.value=S[k]||'';
   function chk(){nx.disabled=ta.value.trim().length<2;ln.textContent=ta.value.length+' / '+ta.maxLength}chk();
   ta.oninput=function(){chk();S[k]=ta.value;save()};
-  nx.onclick=function(){S[k]=ta.value.trim();save();show(i+1)};
-  if(sk)sk.onclick=function(){S[k]='';save();show(i+1)};
+  nx.onclick=function(){S[k]=ta.value.trim();save();next()};
+  if(sk)sk.onclick=function(){S[k]='';save();next()};
   st.querySelectorAll('.chips button').forEach(function(b){b.onclick=function(){ta.value=(ta.value?ta.value.trim()+' ':'')+b.textContent;ta.oninput()}})});
 function price(){var now=Date.now(),end=Date.parse('2026-12-26T00:00:00+09:00');
   return now<end?'완성 게임 <b>9,900원</b> <s>19,900원</s> · 크리스마스 특가':'완성 게임 <b>19,900원</b>'}
 var loaded=false;
 function loadForm(){document.getElementById('price').innerHTML=price()+'<br>결제는 다음 화면에서 카드로 해요. 결제 확인 후 24시간 안에 완성돼요.';
-  if(loaded)return;loaded=true;
-  var p=new URLSearchParams();p.set('oid',S.oid);p.set('who',S.to||'');
-  ['a','b','d','p','ca','cb','ep1','ep2','ep3','ep4','letter','req','src'].forEach(function(k){if(S[k])p.set(k,S[k])});
+  if(loaded===S.mode)return;loaded=S.mode;
+  var p=new URLSearchParams();p.set('oid',S.oid);p.set('who',S.to||'');p.set('mode',S.mode);
+  document.getElementById('sendHint').textContent=S.mode==='kakao'?'내보낸 카톡 대화 파일을 올리고, 완성 소식을 받을 이메일을 적어 주세요.':'완성 소식을 받을 이메일을 적어 주세요.';
+  (S.mode==='kakao'?['a','b','d','p','ca','cb','must','letter','req','src']:['a','b','d','p','ca','cb','ep1','ep2','ep3','ep4','letter','req','src']).forEach(function(k){if(S[k])p.set(k,S[k])});
   p.set('hideTitle','1');p.set('transparentBackground','1');p.set('alignLeft','1');p.set('dynamicHeight','1');
-  var f=document.getElementById('tf');f.setAttribute('data-tally-src','https://tally.so/embed/'+FORM+'?'+p.toString());
+  var o=document.getElementById('tf'),f=o.cloneNode(false);o.parentNode.replaceChild(f,o);f.removeAttribute('src');
+  f.setAttribute('data-tally-src','https://tally.so/embed/'+FORM+'?'+p.toString());
+  if(window.Tally){try{Tally.loadEmbeds();return}catch(e){}}
   var s=document.createElement('script');s.src='https://tally.so/widgets/embed.js';
   s.onload=function(){try{Tally.loadEmbeds()}catch(e){f.src=f.getAttribute('data-tally-src')}};
   s.onerror=function(){f.src=f.getAttribute('data-tally-src')};document.body.appendChild(s)}
 function done(){gc('order-submitted','주문 접수');var id=S.oid;
   try{var L=JSON.parse(localStorage.getItem('ll-orders')||'[]');if(L.indexOf(id)<0)L.push(id);localStorage.setItem('ll-orders',JSON.stringify(L))}catch(e){}
-  ['oid','ep1','ep2','ep3','ep4','letter','req'].forEach(function(k){delete S[k]});save();
+  ['oid','ep1','ep2','ep3','ep4','must','letter','req','mode'].forEach(function(k){delete S[k]});save();
   location.href='/o/?id='+id+'&new=1'}
 window.addEventListener('message',function(e){if(!/tally\.so$/.test((e.origin||'').replace(/^https?:\/\//,'')))return;
   var d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(x){return}}

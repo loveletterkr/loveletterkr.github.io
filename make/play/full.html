@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>미리보기 · 러브레터 게임</title>
+<title>우리의 2026 · 러브레터 게임</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap');
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -178,10 +178,8 @@ const GAME = (() => {
     mainPhoto: 'none.jpg', titleBg: bg, bgImages,
     colors: { [A]: '#e3a3b3', [B]: '#8fa6c4' },
     chars: { [A]: ch(ca, 'a'), [B]: ch(cb, 'b') },
-    script: script, _unused: [
-      { type: 'memory', host: A, q: E.quiz.q, options: opts.map(o => o[1]), answer: opts.findIndex(o => o[2]), right: E.quiz.reveal || '맞아, 기억하는구나!', wrong: '음… 다시 생각해 봐!', photo: 'none.jpg', caption: E.place || '' , photoBg: bg, photoCast: both },
-      { type: 'final', lines: ['🔒 ' + B + (has(B) ? '이' : '가') + ' 아직 못 본 추억', ((E.top3 || []).slice(1).map((t, k) => '추억 ' + (k + 2) + ' · ' + t.title).concat(['그리고 마지막 편지 💌'])).join('\n')] },
-      ] };
+    script: script,
+  };
 })();
 
 /* ===== 캐릭터 v3: 웹툰풍 (남·녀 공통 파이프라인) ===== */

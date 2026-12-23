@@ -111,6 +111,22 @@ input:focus{border-color:var(--wine)}
   </section>
 
   <!-- 5 -->
+  <!-- 5: 사진 -->
+  <section class="step" data-k="photo">
+    <h1>사진으로 두 분 닮은 캐릭터를 그려 드릴까요?</h1>
+    <p class="hint">둘이 같이 나온 사진 한 장이면 돼요. 없으면 다음 화면에서 캐릭터를 직접 골라요.</p>
+    <div id="phBox" style="display:none;text-align:center;margin:0 0 14px"><img id="phImg" alt="" style="max-width:100%;max-height:300px;border-radius:14px"></div>
+    <div id="phWho" style="display:none">
+      <p class="hint" style="margin:0 0 10px;text-align:center"><b>사진 왼쪽에 있는 사람</b>은 누구예요?</p>
+      <div class="grid"><button class="opt" data-l="a"><span class="e">🙋</span>나예요</button><button class="opt" data-l="b" id="phB"><span class="e">💞</span>연인이에요</button></div>
+    </div>
+    <p class="hint" id="phMsg" style="text-align:center"></p>
+    <label class="next" id="phPick" for="phFile" style="text-align:center;display:block">📷 사진 고르기</label>
+    <input type="file" id="phFile" accept="image/*" hidden>
+    <button class="skip" id="phSkip">사진 없이 캐릭터 고를게요</button>
+    <p class="foot" style="margin-top:8px">🔒 사진은 캐릭터를 그리는 데만 쓰고, 게임이 완성되면 삭제해요.</p>
+  </section>
+
   <section class="step" data-k="ca">
     <h1 id="hA">나와 닮은 캐릭터를 골라 주세요</h1>
     <p class="hint">게임 속 내 캐릭터예요. 안경이나 머리 모양은 뒤에서 더 알려 주실 수 있어요.</p>
@@ -128,12 +144,13 @@ input:focus{border-color:var(--wine)}
 
   <div class="foot">러브레터 게임 · 게임으로 보내는 연애편지</div>
 </div>
+<script src="/o/config.js"></script>
 <script>
 (function(){
 var F=['f1','f2','f3','f4','f5','f6'],M=['m1','m2','m3','m4','m5','m6'];
 var S={};try{S=JSON.parse(localStorage.getItem('ll-make')||'{}')}catch(e){}
 function save(){try{localStorage.setItem('ll-make',JSON.stringify(S))}catch(e){}}
-var steps=[].slice.call(document.querySelectorAll('.step')),cur=0,N=6,TOT=10;
+var steps=[].slice.call(document.querySelectorAll('.step')),cur=0,N=7,TOT=10;
 function gc(path,title){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:path,title:title,event:true})}catch(e){}}
 function show(i){steps.forEach(function(s,j){s.classList.toggle('on',j===i)});cur=i;
   document.getElementById('back').classList.toggle('on',i>0&&i<N);
@@ -173,15 +190,29 @@ function chars(i,key,defG){var st=steps[i],box=st.querySelector('.chars'),tabs=s
   tab(S[key]?S[key][0]:defG);
   if(S[key]){var s=box.querySelector('[data-c="'+S[key]+'"]');if(s)s.classList.add('sel')}}
 var gb=S.gb||'m', ga=gb==='f'?'m':'f';
-chars(4,'ca',S.ca?S.ca[0]:ga);
+chars(5,'ca',S.ca?S.ca[0]:ga);
 /* 6단계 탭 기본값은 1단계 선택을 따라감 */
-var obs=new MutationObserver(function(){if(steps[5].classList.contains('on')){chars(5,'cb',S.cb?S.cb[0]:(S.gb||'m'))}});
-obs.observe(steps[5],{attributes:true,attributeFilter:['class']});
+var obs=new MutationObserver(function(){if(steps[6].classList.contains('on')){chars(6,'cb',S.cb?S.cb[0]:(S.gb||'m'))}});
+obs.observe(steps[6],{attributes:true,attributeFilter:['class']});
 if(S.b)document.getElementById('hB').textContent=S.b+' 님과 닮은 캐릭터는요?';
 function finish(){gc('make-chars-done','캐릭터 선택 완료');
   var q=new URLSearchParams();q.set('a',S.a);q.set('b',S.b);if(S.d)q.set('d',S.d);q.set('ca',S.ca);q.set('cb',S.cb);q.set('p',S.p||'just');
   var src=new URLSearchParams(location.search).get('src');if(src)q.set('src',src);
   location.href='order/?'+q.toString()}
+/* 주문번호: 사진·대화를 같은 주문으로 묶는다 */
+if(!S.oid){var cc='abcdefghjkmnpqrstuvwxyz23456789',oo='',rr=new Uint8Array(10);crypto.getRandomValues(rr);for(var q=0;q<10;q++)oo+=cc[rr[q]%cc.length];S.oid=oo;save()}
+/* 5: 사진 */
+(function(){var f=document.getElementById('phFile'),img=document.getElementById('phImg'),blob=null,msg=document.getElementById('phMsg');
+  f.onchange=function(){var file=f.files&&f.files[0];if(!file)return;msg.textContent='';
+    var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var k=Math.min(1,1024/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      c.toBlob(function(b){blob=b;img.src=URL.createObjectURL(b);document.getElementById('phBox').style.display='block';document.getElementById('phWho').style.display='block';document.getElementById('phPick').textContent='📷 다른 사진 고르기';document.getElementById('phB').innerHTML='<span class="e">💞</span>'+(S.b||'연인')+'예요';gc('make-photo-picked','사진 선택')},'image/jpeg',0.88)};
+    im.onerror=function(){msg.textContent='이 사진은 열 수 없어요. 다른 사진을 골라 주세요.'};im.src=u};
+  document.querySelectorAll('#phWho .opt').forEach(function(b){b.onclick=function(){if(!blob)return;var API=window.LL_API;msg.textContent='사진 올리는 중…';
+    fetch(API+'/photo?oid='+S.oid+'&left='+b.dataset.l,{method:'POST',body:blob}).then(function(r){if(!r.ok)throw 0;
+      S.photo=true;var g=S.gb||'m';S.ca=S.ca||(g==='f'?'m3':'f2');S.cb=S.cb||(g==='f'?'f2':'m3');S.off=5;save();gc('make-photo-sent','사진 업로드');finish()})
+    .catch(function(){msg.textContent='사진을 올리지 못했어요. 다시 눌러 주시거나 사진 없이 진행해 주세요.'})}});
+  document.getElementById('phSkip').onclick=function(){S.photo=false;S.off=7;save();go()};
+})();
 show(0);
 })();
 </script>

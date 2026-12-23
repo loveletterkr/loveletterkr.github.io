@@ -221,13 +221,13 @@ s.innerHTML = h;
 </script>
 <script>document.querySelectorAll('.rvs-wrap').forEach(w=>{const r=w.querySelector('.rvs');w.querySelectorAll('.rvs-nav button').forEach(b=>b.addEventListener('click',()=>r.scrollBy({left:(b.dataset.d==='1'?1:-1)*(r.clientWidth*.8),behavior:'smooth'})));r.querySelectorAll('.txt').forEach(t=>t.addEventListener('click',()=>t.classList.toggle('open')))});</script>
 <script>
-/* 웹 신청은 모두 짧은 신청서 B(4akDkX). ?ab=A 로만 긴 신청서 A 열람 */
-(function(){var q=(location.search.match(/[?&]ab=([AB])/)||[])[1];var v=q==='A'?'A':'B';
+/* 2026-12-23부터 웹 신청은 긴 신청서 A(OQPoW7). ?ab=B 로만 짧은 신청서 B 열람 */
+(function(){var q=(location.search.match(/[?&]ab=([AB])/)||[])[1];var v=q==='B'?'B':'A';
 if(v==='A')document.querySelectorAll('a[href*="tally.so/r/4akDkX"]').forEach(function(a){a.href='https://tally.so/r/OQPoW7'});
 document.querySelectorAll('a[href*="tally.so/r/"]').forEach(function(a){var k=a.getAttribute('data-goatcounter-click');if(k)a.setAttribute('data-goatcounter-click',k+'-'+v)});
 window.addEventListener('load',function(){setTimeout(function(){if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'ab-view-'+v+'',title:'A/B 노출 '+v,event:true})},800)});
 })();
 </script>
 <script data-goatcounter="https://loveletterkr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script>document.querySelectorAll('a[href*="tally.so/r/4akDkX"]').forEach(function(a){a.addEventListener('click',function(){try{fbq('trackCustom','ApplyClick')}catch(e){}})});</script>
+<script>document.querySelectorAll('a[href*="tally.so/r/"]').forEach(function(a){a.addEventListener('click',function(){try{fbq('trackCustom','ApplyClick')}catch(e){}})});</script>
 </body></html>

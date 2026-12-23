@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>내 주문 · 러브레터 게임</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/make/app.css">
+<script src="/o/config.js"></script>
+</head>
+<body>
+<script>if(top!==self){top.location.href=location.href}</script>
+<div class="app">
+  <div id="banner"></div>
+  <h1 id="ttl">내 주문</h1>
+  <p class="hint">주문번호 <span class="oid" id="oid"></span></p>
+  <ul class="tl" id="tl"></ul>
+  <div id="main"></div>
+  <div class="box">
+    <h2>이 페이지를 저장해 두세요</h2>
+    <p>진행 상황과 완성된 게임이 모두 여기에 올라와요. 완성되면 이메일로도 알려 드려요.</p>
+    <button class="btn ghost" id="copy">주소 복사하기</button>
+  </div>
+  <div class="foot">러브레터 게임 · 문의는 이메일 답장으로 해 주세요</div>
+</div>
+<script>
+(function(){
+var Q=new URLSearchParams(location.search),id=(Q.get('id')||'').replace(/[^a-z0-9]/gi,'').slice(0,16);
+var M=document.getElementById('main');
+function gc(path,title){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:path,title:title,event:true})}catch(e){}}
+if(!id){var L=[];try{L=JSON.parse(localStorage.getItem('ll-orders')||'[]')}catch(e){}
+  if(L.length){location.replace('/o/?id='+L[L.length-1]);return}
+  document.getElementById('ttl').textContent='주문을 찾을 수 없어요';
+  M.innerHTML='<div class="box"><p>주문 완료 후 받은 주소로 들어와 주세요.</p><a class="btn" href="/make/">게임 만들러 가기</a></div>';return}
+document.getElementById('oid').textContent=id;
+var url=location.origin+'/o/?id='+id;
+document.getElementById('copy').onclick=function(){var b=this;function ok(){b.textContent='복사했어요 ✓'}
+  if(navigator.clipboard)navigator.clipboard.writeText(url).then(ok,function(){prompt('주소를 복사해 주세요',url)});else prompt('주소를 복사해 주세요',url)};
+if(Q.get('new'))document.getElementById('banner').innerHTML='<div class="banner">주문이 접수됐어요 💌 이제 결제만 하면 제작을 시작해요.</div>';
+if(Q.get('fb'))document.getElementById('banner').innerHTML='<div class="banner">의견 잘 받았어요. 반영해서 이 페이지에 다시 올려 드릴게요.</div>';
+var ST=['received','paid','sample','making','done'],LB=['주문 접수','결제 확인','캐릭터 시안 확인','게임 제작','완성'];
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function render(D){var s=ST.indexOf(D.status);if(s<0)s=0;
+  if(D.a&&D.b)document.getElementById('ttl').textContent=D.a+' · '+D.b+'의 게임';
+  document.getElementById('tl').innerHTML=LB.map(function(l,i){var c=i<s||D.status==='done'?'done':i===s?'now':'';return '<li class="'+c+'"><i>'+(c==='done'?'✓':i+1)+'</i><span>'+l+'</span></li>'}).join('');
+  var h='';
+  if(D.note)h+='<div class="box"><p>'+esc(D.note)+'</p></div>';
+  if(D.status==='received'){var P=window.LL_PAY||{},sale=Date.now()<Date.parse(P.saleEnd||0),pu=sale&&P.url_sale?P.url_sale:P.url,pr=sale?P.price_sale:P.price;
+    h+='<div class="box"><h2>결제하기</h2><p>완성 게임 <b style="color:#3a2a2e">'+esc(pr)+'</b> · 카드 결제<br>결제할 때 <b>구매자 이름</b> 칸에 주문번호 <span class="oid">'+id+'</span> 를 함께 적어 주세요. (예: 김민재 '+id+')</p>'+
+      (pu?'<a class="btn wine" id="pay" href="'+esc(pu)+'" target="_blank" rel="noopener">카드로 결제하기</a><p style="margin-top:10px">결제가 확인되면 이 페이지가 \'결제 확인\'으로 바뀌고, 24시간 안에 완성돼요.</p>':'<p><b>결제 링크를 준비하고 있어요.</b> 곧 이 페이지와 이메일로 안내해 드릴게요.</p>')+'</div>'}
+  if(D.status==='paid')h+='<div class="box"><h2>결제가 확인됐어요 🙏</h2><p>지금 두 분 캐릭터 시안을 그리고 있어요. 다 되면 이 페이지에 올라와요.</p></div>';
+  if(D.status==='sample'){var f='https://tally.so/r/0VP1bN?oid='+id;
+    h+='<div class="box"><h2>캐릭터 시안이 나왔어요</h2>'+(D.sample?'<img class="sample" src="'+esc(D.sample)+'" alt="캐릭터 시안">':'')+
+      '<p>마음에 드시면 바로 게임 제작에 들어가요. 바꾸고 싶은 곳이 있으면 알려 주세요.</p>'+
+      '<a class="btn" href="'+f+'&ok=1" data-g="sample-ok">좋아요, 이대로 만들어 주세요</a><a class="btn ghost" href="'+f+'&ok=0" data-g="sample-fix">이렇게 바꿔 주세요</a></div>'}
+  if(D.status==='making')h+='<div class="box"><h2>게임을 만들고 있어요</h2><p>'+(D.eta?esc(D.eta)+'까지 ':'')+'완성해서 이 페이지와 이메일로 보내 드릴게요.</p></div>';
+  if(D.status==='done')h+='<div class="box"><h2>완성됐어요! 🎮💌</h2>'+(D.sample?'<img class="sample" src="'+esc(D.sample)+'" alt="">':'')+
+      '<p>'+esc(D.b||'연인')+' 님께 아래 링크와 비밀번호만 보내 주세요. 마지막 편지까지 꼭 끝까지 해 보라고 전해 주세요!</p>'+
+      '<a class="btn wine" href="'+esc(D.game)+'" target="_blank" rel="noopener" data-g="game-open">게임 열기</a>'+
+      (D.pw?'<p style="margin-top:12px">비밀번호 <span class="oid">'+esc(D.pw)+'</span></p>':'')+
+      '<button class="btn ghost" id="share">링크·비밀번호 함께 복사</button>'+
+      '<p style="margin-top:12px">바꾸고 싶은 부분이 있으면 1회 무료로 수정해 드려요.</p><a class="btn ghost" href="https://tally.so/r/0VP1bN?oid='+id+'&ok=edit">수정 요청하기</a>'+
+      (D.deleted?'<p style="margin-top:12px">🔒 보내 주신 사진과 이야기는 약속대로 삭제했어요.</p>':'')+'</div>';
+  M.innerHTML=h;
+  M.querySelectorAll('[data-g]').forEach(function(a){a.addEventListener('click',function(){gc('order-'+a.dataset.g,a.textContent)})});
+  var p=document.getElementById('pay');if(p)p.addEventListener('click',function(){gc('order-pay','결제하기 클릭')});
+  var sh=document.getElementById('share');if(sh)sh.onclick=function(){var t=D.game+(D.pw?'\n비밀번호: '+D.pw:'');if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){sh.textContent='복사했어요 ✓'});else prompt('복사해 주세요',t)}}
+fetch('/o/data/'+id+'.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():{status:'received'}}).catch(function(){return{status:'received'}}).then(render);
+})();
+</script>
+<script data-goatcounter="https://loveletterkr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

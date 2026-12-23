@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>우리 게임 미리보기 만들기 · 러브레터 게임</title>
-<meta name="description" content="30초면 돼요. 두 사람 캐릭터로 만든 러브레터 게임의 첫 장면을 바로 받아 보세요.">
-<meta property="og:title" content="우리 커플 게임, 첫 장면 미리보기">
-<meta property="og:description" content="30초면 두 사람 캐릭터로 게임 첫 장면이 나와요 💌">
+<title>우리 게임 만들기 · 러브레터 게임</title>
+<meta name="description" content="카톡 대화만 올리면 두 사람 이야기로 게임을 만들어요. 첫 화를 먼저 해 보고 결정하세요.">
+<meta property="og:title" content="카톡 대화로 만드는 우리 커플 게임">
+<meta property="og:description" content="대화만 올리면 소중했던 순간이 게임이 돼요 💌">
 <meta property="og:image" content="https://loveletterkr.github.io/img/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
@@ -66,7 +66,7 @@ input:focus{border-color:var(--wine)}
   <!-- 1 -->
   <section class="step" data-k="to">
     <h1>누구에게 보낼 게임인가요?</h1>
-    <p class="hint">하나만 골라 주세요. 30초면 첫 장면이 나와요.</p>
+    <p class="hint">하나만 골라 주세요. 다 해도 3분이면 끝나요.</p>
     <div class="grid">
       <button class="opt" data-v="gf" data-g="f"><span class="e">💗</span>여자친구</button>
       <button class="opt" data-v="bf" data-g="m"><span class="e">💙</span>남자친구</button>
@@ -113,7 +113,7 @@ input:focus{border-color:var(--wine)}
   <!-- 5 -->
   <section class="step" data-k="ca">
     <h1 id="hA">나와 닮은 캐릭터를 골라 주세요</h1>
-    <p class="hint">완성 게임에서는 사진이나 인상착의대로 다시 그려 드려요.</p>
+    <p class="hint">게임 속 내 캐릭터예요. 안경이나 머리 모양은 뒤에서 더 알려 주실 수 있어요.</p>
     <div class="tabs"><button class="tab" data-g="f">여자</button><button class="tab" data-g="m">남자</button></div>
     <div class="chars"></div>
   </section>
@@ -121,17 +121,9 @@ input:focus{border-color:var(--wine)}
   <!-- 6 -->
   <section class="step" data-k="cb">
     <h1 id="hB">연인과 닮은 캐릭터는요?</h1>
-    <p class="hint">고르면 바로 첫 장면을 만들어 드려요.</p>
+    <p class="hint">고르면 이야기를 채우러 가요.</p>
     <div class="tabs"><button class="tab" data-g="f">여자</button><button class="tab" data-g="m">남자</button></div>
     <div class="chars"></div>
-  </section>
-
-  <!-- loading -->
-  <section class="step load" data-k="load">
-    <div class="pair"><img id="pa" alt=""><img id="pb" alt=""></div>
-    <h1 style="margin-top:0">두 분 첫 장면 만드는 중<span class="dots" id="dots"></span></h1>
-    <p class="hint">잠시만요, 곧 게임이 열려요 💌</p>
-    <div class="trust"><span>바로 미리보기</span><span>회원가입 없음</span><span>입력한 내용은 이 기기에만</span></div>
   </section>
 
   <div class="foot">러브레터 게임 · 게임으로 보내는 연애편지</div>
@@ -141,12 +133,12 @@ input:focus{border-color:var(--wine)}
 var F=['f1','f2','f3','f4','f5','f6'],M=['m1','m2','m3','m4','m5','m6'];
 var S={};try{S=JSON.parse(localStorage.getItem('ll-make')||'{}')}catch(e){}
 function save(){try{localStorage.setItem('ll-make',JSON.stringify(S))}catch(e){}}
-var steps=[].slice.call(document.querySelectorAll('.step')),cur=0,N=6;
+var steps=[].slice.call(document.querySelectorAll('.step')),cur=0,N=6,TOT=10;
 function gc(path,title){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:path,title:title,event:true})}catch(e){}}
 function show(i){steps.forEach(function(s,j){s.classList.toggle('on',j===i)});cur=i;
   document.getElementById('back').classList.toggle('on',i>0&&i<N);
-  var pct=Math.round(Math.min(i+1,N)/N*100);document.getElementById('bar').style.width=(i>=N?100:pct)+'%';
-  document.getElementById('cnt').textContent=i<N?(i+1)+' / '+N:'';
+  document.getElementById('bar').style.width=Math.round((i+1)/TOT*100)+'%';
+  document.getElementById('cnt').textContent=i<N?(i+1)+' / '+TOT:'';
   var k=steps[i].dataset.k; gc('make-step-'+(i+1)+'-'+k,'미리보기 만들기 '+(i+1)+'단계');
   if(k==='names')setTimeout(function(){document.getElementById(S.a?'b':'a').focus()},250);
   window.scrollTo(0,0);}
@@ -186,13 +178,10 @@ chars(4,'ca',S.ca?S.ca[0]:ga);
 var obs=new MutationObserver(function(){if(steps[5].classList.contains('on')){chars(5,'cb',S.cb?S.cb[0]:(S.gb||'m'))}});
 obs.observe(steps[5],{attributes:true,attributeFilter:['class']});
 if(S.b)document.getElementById('hB').textContent=S.b+' 님과 닮은 캐릭터는요?';
-function finish(){show(6);
-  document.getElementById('pa').src='presets/'+S.ca+'.webp';document.getElementById('pb').src='presets/'+S.cb+'.webp';
-  var n=0,dt=document.getElementById('dots'),iv=setInterval(function(){n=(n+1)%4;dt.textContent='.'.repeat(n)},350);
-  gc('make-preview','미리보기 완성');
+function finish(){gc('make-chars-done','캐릭터 선택 완료');
   var q=new URLSearchParams();q.set('a',S.a);q.set('b',S.b);if(S.d)q.set('d',S.d);q.set('ca',S.ca);q.set('cb',S.cb);q.set('p',S.p||'just');
   var src=new URLSearchParams(location.search).get('src');if(src)q.set('src',src);
-  setTimeout(function(){clearInterval(iv);location.href='play/?'+q.toString()},1900)}
+  location.href='order/?'+q.toString()}
 show(0);
 })();
 </script>

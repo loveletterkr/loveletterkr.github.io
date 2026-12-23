@@ -20,54 +20,67 @@
   <div id="main"></div>
   <div class="box">
     <h2>이 페이지를 저장해 두세요</h2>
-    <p>진행 상황과 완성된 게임이 모두 여기에 올라와요. 완성되면 이메일로도 알려 드려요.</p>
+    <p>첫 화 미리보기와 완성된 게임이 모두 여기에 올라와요. 올라오면 이메일로도 알려 드려요.</p>
     <button class="btn ghost" id="copy">주소 복사하기</button>
   </div>
-  <div class="foot">러브레터 게임 · 문의는 이메일 답장으로 해 주세요</div>
+  <div class="foot">러브레터 게임 · <span id="contact">문의는 이메일 답장으로 해 주세요</span></div>
 </div>
 <script>
 (function(){
-var Q=new URLSearchParams(location.search),id=(Q.get('id')||'').replace(/[^a-z0-9]/gi,'').slice(0,16);
+var H=new URLSearchParams(location.hash.slice(1)),Q=new URLSearchParams(location.search);
+var id=(Q.get('id')||location.hash.slice(1).split('&')[0]||'').replace(/[^a-z0-9]/gi,'').slice(0,16);
+var isNew=Q.get('new')||H.has('new'),isFb=Q.get('fb')||H.has('fb');
+if(Q.get('id')&&history.replaceState)history.replaceState(null,'','/o/#'+id);
 var M=document.getElementById('main');
 function gc(path,title){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:path,title:title,event:true})}catch(e){}}
+var C=window.LL_CONTACT;if(C)document.getElementById('contact').innerHTML='문의 <a href="mailto:'+C+'">'+C+'</a>';
 if(!id){var L=[];try{L=JSON.parse(localStorage.getItem('ll-orders')||'[]')}catch(e){}
-  if(L.length){location.replace('/o/?id='+L[L.length-1]);return}
-  document.getElementById('ttl').textContent='주문을 찾을 수 없어요';
-  M.innerHTML='<div class="box"><p>주문 완료 후 받은 주소로 들어와 주세요.</p><a class="btn" href="/make/">게임 만들러 가기</a></div>';return}
+  if(L.length){id=L[L.length-1];if(history.replaceState)history.replaceState(null,'','/o/#'+id)}
+  else{document.getElementById('ttl').textContent='주문을 찾을 수 없어요';
+  M.innerHTML='<div class="box"><p>주문 후 받은 주소로 들어와 주세요.</p><a class="btn" href="/make/">게임 만들러 가기</a></div>';return}}
+try{var L2=JSON.parse(localStorage.getItem('ll-orders')||'[]');if(L2.indexOf(id)<0){L2.push(id);localStorage.setItem('ll-orders',JSON.stringify(L2))}}catch(e){}
 document.getElementById('oid').textContent=id;
-var url=location.origin+'/o/?id='+id;
+var url=location.origin+'/o/#'+id;
 document.getElementById('copy').onclick=function(){var b=this;function ok(){b.textContent='복사했어요 ✓'}
   if(navigator.clipboard)navigator.clipboard.writeText(url).then(ok,function(){prompt('주소를 복사해 주세요',url)});else prompt('주소를 복사해 주세요',url)};
-if(Q.get('new'))document.getElementById('banner').innerHTML='<div class="banner">주문이 접수됐어요 💌 이제 결제만 하면 제작을 시작해요.</div>';
-if(Q.get('fb'))document.getElementById('banner').innerHTML='<div class="banner">의견 잘 받았어요. 반영해서 이 페이지에 다시 올려 드릴게요.</div>';
-var ST=['received','paid','sample','making','done'],LB=['주문 접수','결제 확인','캐릭터 시안 확인','게임 제작','완성'];
+if(isNew)document.getElementById('banner').innerHTML='<div class="banner">접수됐어요 💌 카톡 대화에서 소중한 순간을 골라 <b>첫 화</b>부터 만들어 드릴게요.</div>';
+if(isFb)document.getElementById('banner').innerHTML='<div class="banner">말씀 잘 받았어요. 반영해서 이 페이지에 다시 올려 드릴게요.</div>';
+var ST=['received','preview','paid','done'],LB=['접수','첫 화 미리보기','결제 · 나머지 이야기 제작','완성'];
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function render(D){var s=ST.indexOf(D.status);if(s<0)s=0;
+function render(D){var st=D.status==='making'?'paid':D.status,s=ST.indexOf(st);if(s<0)s=0;
   if(D.a&&D.b)document.getElementById('ttl').textContent=D.a+' · '+D.b+'의 게임';
-  document.getElementById('tl').innerHTML=LB.map(function(l,i){var c=i<s||D.status==='done'?'done':i===s?'now':'';return '<li class="'+c+'"><i>'+(c==='done'?'✓':i+1)+'</i><span>'+l+'</span></li>'}).join('');
-  var h='';
+  document.getElementById('tl').innerHTML=LB.map(function(l,i){var c=i<s||st==='done'?'done':i===s?'now':'';return '<li class="'+c+'"><i>'+(c==='done'?'✓':i+1)+'</i><span>'+l+'</span></li>'}).join('');
+  var h='',P=window.LL_PAY||{},fix='https://tally.so/r/0VP1bN?oid='+id;
   if(D.note)h+='<div class="box"><p>'+esc(D.note)+'</p></div>';
-  if(D.status==='received'){var P=window.LL_PAY||{},sale=Date.now()<Date.parse(P.saleEnd||0),pu=sale&&P.url_sale?P.url_sale:P.url,pr=sale?P.price_sale:P.price;
-    h+='<div class="box"><h2>결제하기</h2><p>완성 게임 <b style="color:#3a2a2e">'+esc(pr)+'</b> · 카드 결제<br>결제 화면의 <b>연락처</b>에 주문할 때 적은 <b>휴대폰 번호</b>를 넣어 주세요. 그 번호로 주문을 찾아요.</p>'+
-      (pu?'<a class="btn wine" id="pay" href="'+esc(pu)+'" target="_blank" rel="noopener">카드로 결제하기</a><p style="margin-top:10px">결제가 확인되면 이 페이지가 \'결제 확인\'으로 바뀌고, 24시간 안에 완성돼요.</p>':'<p><b>결제 링크를 준비하고 있어요.</b> 곧 이 페이지와 이메일로 안내해 드릴게요.</p>')+'</div>'}
-  if(D.status==='paid')h+='<div class="box"><h2>결제가 확인됐어요 🙏</h2><p>지금 두 분 캐릭터 시안을 그리고 있어요. 다 되면 이 페이지에 올라와요.</p></div>';
-  if(D.status==='sample'){var f='https://tally.so/r/0VP1bN?oid='+id;
-    h+='<div class="box"><h2>캐릭터 시안이 나왔어요</h2>'+(D.sample?'<img class="sample" src="'+esc(D.sample)+'" alt="캐릭터 시안">':'')+
-      '<p>마음에 드시면 바로 게임 제작에 들어가요. 바꾸고 싶은 곳이 있으면 알려 주세요.</p>'+
-      '<a class="btn" href="'+f+'&ok=1" data-g="sample-ok">좋아요, 이대로 만들어 주세요</a><a class="btn ghost" href="'+f+'&ok=0" data-g="sample-fix">이렇게 바꿔 주세요</a></div>'}
-  if(D.status==='making')h+='<div class="box"><h2>게임을 만들고 있어요</h2><p>'+(D.eta?esc(D.eta)+'까지 ':'')+'완성해서 이 페이지와 이메일로 보내 드릴게요.</p></div>';
-  if(D.status==='done')h+='<div class="box"><h2>완성됐어요! 🎮💌</h2>'+(D.sample?'<img class="sample" src="'+esc(D.sample)+'" alt="">':'')+
+  if(st==='received')h+='<div class="box"><h2>첫 화를 만들고 있어요</h2><p>카톡 대화에서 두 분만의 순간을 골라 첫 화를 만들고 있어요. <b>24시간 안에</b> 이 페이지와 이메일로 보내 드려요.</p></div>';
+  if(st==='preview'){
+    h+='<div class="box"><h2>첫 화가 도착했어요 🎮</h2><p>두 분 이야기로 만든 첫 화예요. 먼저 해 보세요.</p>'+
+      (D.preview?'<a class="btn wine" href="'+esc(D.preview)+'" target="_blank" rel="noopener" data-g="preview-open">첫 화 해 보기</a>':'')+
+      (D.pw?'<p style="margin-top:10px">비밀번호 <span class="oid">'+esc(D.pw)+'</span></p>':'')+'</div>';
+    h+='<div class="box"><h2>나머지 이야기 열기</h2><p>'+(D.left?esc(D.left):'고백, 잊지 못할 순간, 그리고 마지막 편지까지')+' 이어지는 전체 게임이에요.<br>완성 게임 <b style="color:#3a2a2e">'+esc(P.price)+'</b> · 카드 결제<br>결제 화면의 <b>연락처</b>에 주문할 때 적은 <b>휴대폰 번호</b>를 넣어 주세요.</p>'+
+      (P.url?'<a class="btn" id="pay" href="'+esc(P.url)+'" target="_blank" rel="noopener">결제하고 나머지 열기</a>':'<p><b>결제 링크를 준비하고 있어요.</b></p>')+
+      '<p style="margin-top:10px">결제가 확인되면 24시간 안에 전체 게임이 이 페이지에 올라와요.</p>'+
+      '<a class="btn ghost" href="'+fix+'&ok=0" data-g="preview-fix">캐릭터나 내용을 바꾸고 싶어요</a></div>'}
+  if(st==='paid')h+='<div class="box"><h2>결제가 확인됐어요 🙏</h2><p>나머지 이야기와 마지막 편지를 만들고 있어요. '+(D.eta?esc(D.eta)+'까지 ':'24시간 안에 ')+'이 페이지와 이메일로 보내 드려요.</p>'+(D.preview?'<a class="btn ghost" href="'+esc(D.preview)+'" target="_blank" rel="noopener">첫 화 다시 보기</a>':'')+'</div>';
+  if(st==='done'){h+='<div class="box"><h2>완성됐어요! 🎮💌</h2>'+
       '<p>'+esc(D.b||'연인')+' 님께 아래 링크와 비밀번호만 보내 주세요. 마지막 편지까지 꼭 끝까지 해 보라고 전해 주세요!</p>'+
       '<a class="btn wine" href="'+esc(D.game)+'" target="_blank" rel="noopener" data-g="game-open">게임 열기</a>'+
       (D.pw?'<p style="margin-top:12px">비밀번호 <span class="oid">'+esc(D.pw)+'</span></p>':'')+
       '<button class="btn ghost" id="share">링크·비밀번호 함께 복사</button>'+
-      '<p style="margin-top:12px">바꾸고 싶은 부분이 있으면 1회 무료로 수정해 드려요.</p><a class="btn ghost" href="https://tally.so/r/0VP1bN?oid='+id+'&ok=edit">수정 요청하기</a>'+
-      (D.deleted?'<p style="margin-top:12px">🔒 보내 주신 사진과 이야기는 약속대로 삭제했어요.</p>':'')+'</div>';
+      '<p style="margin-top:12px">바꾸고 싶은 부분이 있으면 1회 무료로 고쳐 드려요.</p><a class="btn ghost" href="'+fix+'&ok=edit">수정 요청하기</a>'+
+      (D.deleted?'<p style="margin-top:12px">🔒 보내 주신 카톡 대화와 이야기는 약속대로 삭제했어요.</p>':'')+'</div>'}
   M.innerHTML=h;
   M.querySelectorAll('[data-g]').forEach(function(a){a.addEventListener('click',function(){gc('order-'+a.dataset.g,a.textContent)})});
   var p=document.getElementById('pay');if(p)p.addEventListener('click',function(){gc('order-pay','결제하기 클릭')});
   var sh=document.getElementById('share');if(sh)sh.onclick=function(){var t=D.game+(D.pw?'\n비밀번호: '+D.pw:'');if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){sh.textContent='복사했어요 ✓'});else prompt('복사해 주세요',t)}}
-fetch('/o/data/'+id+'.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():{status:'received'}}).catch(function(){return{status:'received'}}).then(render);
+function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
+var E=new TextEncoder(),cs=crypto.subtle;
+Promise.all([cs.digest('SHA-256',E.encode('f:'+id)),cs.digest('SHA-256',E.encode('k:'+id))]).then(function(r){
+  var f=hex(r[0]).slice(0,32);
+  return fetch('/o/data/'+f+'.json?t='+Date.now(),{cache:'no-store'}).then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(j){
+    return cs.importKey('raw',r[1],'AES-GCM',false,['decrypt']).then(function(k){return cs.decrypt({name:'AES-GCM',iv:b64(j.iv)},k,b64(j.ct))})}).then(function(pt){return JSON.parse(new TextDecoder().decode(pt))})
+}).catch(function(){return{status:'received'}}).then(render);
 })();
 </script>
 <script data-goatcounter="https://loveletterkr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

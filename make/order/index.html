@@ -64,19 +64,10 @@
     <button class="skip">건너뛸게요</button>
   </section>
 
-  <section class="step" data-k="letter">
-    <h1 id="h5">마지막 편지에 꼭 넣고 싶은 말은요?</h1>
-    <p class="hint">게임 끝에 편지가 나와요. 직접 쓴 편지도 좋고 키워드만 적어도 돼요.</p>
-    <div class="chips"><button>고마워</button><button>앞으로도 잘 부탁해</button><button>미안했어</button><button>사랑해</button></div>
-    <textarea maxlength="600" placeholder="예) 늘 내 편이 되어 줘서 고마워. 내년에도 같이 크리스마스 보내자."></textarea><div class="len"></div>
-    <button class="next" disabled>다음</button>
-    <button class="skip">알아서 써 주세요</button>
-  </section>
-
   <section class="step" data-k="req">
-    <h1>더 넣고 싶은 게 있나요?</h1>
-    <p class="hint">고른 캐릭터에 더하고 싶은 모습(안경, 머리 모양), 반려동물, 둘만의 애칭 같은 거요.</p>
-    <textarea maxlength="300" placeholder="예) 우리 강아지 '콩'도 나왔으면 좋겠어요. 저는 안경 써요."></textarea><div class="len"></div>
+    <h1>더 바라는 게 있나요?</h1>
+    <p class="hint">마지막 편지에 꼭 넣고 싶은 말, 캐릭터 모습(안경, 머리 모양), 반려동물, 둘만의 애칭 같은 거요.</p>
+    <textarea maxlength="600" placeholder="예) 편지에 '늘 내 편이 되어 줘서 고마워'를 넣어 주세요. 우리 강아지 '콩'도 나왔으면 좋겠어요. 저는 안경 써요."></textarea><div class="len"></div>
     <button class="next" disabled>다음</button>
     <button class="skip">없어요</button>
   </section>
@@ -104,18 +95,18 @@ function gc(path,title){try{if(window.goatcounter&&goatcounter.count)goatcounter
 function ro(s){var c=s.charCodeAt(s.length-1)-44032;return c>=0&&c<11172&&c%28?'과':'와'}
 document.getElementById('h3').textContent=S.b+' 님이 해 준 일 중 잊지 못하는 순간은요?';
 var all={};[].slice.call(document.querySelectorAll('.step')).forEach(function(st){all[st.dataset.k]=st});
-var PATHS={kakao:['how','must','letter','req','send'],manual:['how','ep1','ep2','ep3','ep4','letter','req','send']};
+var PATHS={kakao:['how','must','req','send'],manual:['how','ep1','ep2','ep3','ep4','req','send']},OFF=6;
 S.mode=S.mode||'kakao';var cur=0;
 function path(){return PATHS[S.mode]||PATHS.kakao}
 function show(i){var P=path(),k=P[i];cur=i;Object.keys(all).forEach(function(x){all[x].classList.toggle('on',x===k)});
   document.getElementById('back').classList.add('on');
-  document.getElementById('bar').style.width=Math.round((i+1)/P.length*100)+'%';
-  document.getElementById('cnt').textContent=(i+1)+' / '+P.length;
+  document.getElementById('bar').style.width=Math.round((i+1+OFF)/(P.length+OFF)*100)+'%';
+  document.getElementById('cnt').textContent=(i+1+OFF)+' / '+(P.length+OFF);
   gc('order-'+S.mode+'-'+(i+1)+'-'+k,'주문 '+k);
   var ta=all[k].querySelector('textarea');if(ta)setTimeout(function(){ta.focus()},250);
   if(k==='send')loadForm();window.scrollTo(0,0)}
 function next(){show(cur+1)}
-document.getElementById('back').onclick=function(){if(cur>0)show(cur-1);else location.href='../play/?'+new URLSearchParams({a:S.a,b:S.b,d:S.d||'',ca:S.ca,cb:S.cb,p:S.p||'just'})};
+document.getElementById('back').onclick=function(){if(cur>0)show(cur-1);else history.length>1?history.back():location.href='../'};
 document.getElementById('goKakao').onclick=function(){S.mode='kakao';save();next()};
 document.getElementById('goManual').onclick=function(){S.mode='manual';save();next()};
 document.querySelectorAll('#osTabs .tab').forEach(function(t){t.onclick=function(){document.querySelectorAll('#osTabs .tab').forEach(function(x){x.classList.toggle('on',x===t)});
@@ -130,13 +121,13 @@ Object.keys(all).forEach(function(k){var st=all[k],ta=st.querySelector('textarea
   nx.onclick=function(){S[k]=ta.value.trim();save();next()};
   if(sk)sk.onclick=function(){S[k]='';save();next()};
   st.querySelectorAll('.chips button').forEach(function(b){b.onclick=function(){ta.value=(ta.value?ta.value.trim()+' ':'')+b.textContent;ta.oninput()}})});
-function price(){return '완성 게임 <b>14,900원</b>'}
+function price(){return '접수하면 <b>24시간 안에 첫 화</b>를 먼저 보여 드려요.<br>마음에 들면 <b>14,900원</b> 결제하고 나머지 이야기를 열어요.'}
 var loaded=false;
-function loadForm(){document.getElementById('price').innerHTML=price()+'<br>결제는 다음 화면에서 카드로 해요. 결제 확인 후 24시간 안에 완성돼요.';
+function loadForm(){document.getElementById('price').innerHTML=price();
   if(loaded===S.mode)return;loaded=S.mode;
   var p=new URLSearchParams();p.set('oid',S.oid);p.set('who',S.to||'');p.set('mode',S.mode);
-  document.getElementById('sendHint').textContent=S.mode==='kakao'?'카톡 대화 파일을 올리고, 이메일과 결제할 휴대폰 번호를 적어 주세요.':'완성 소식을 받을 이메일과 결제할 휴대폰 번호를 적어 주세요.';
-  (S.mode==='kakao'?['a','b','d','p','ca','cb','must','letter','req','src']:['a','b','d','p','ca','cb','ep1','ep2','ep3','ep4','letter','req','src']).forEach(function(k){if(S[k])p.set(k,S[k])});
+  document.getElementById('sendHint').textContent=S.mode==='kakao'?'카톡 대화 파일을 올리고, 미리보기 소식을 받을 이메일과 휴대폰 번호를 적어 주세요.':'미리보기 소식을 받을 이메일과 휴대폰 번호를 적어 주세요.';
+  (S.mode==='kakao'?['a','b','d','p','ca','cb','must','req','src']:['a','b','d','p','ca','cb','ep1','ep2','ep3','ep4','req','src']).forEach(function(k){if(S[k])p.set(k,S[k])});
   p.set('hideTitle','1');p.set('transparentBackground','1');p.set('alignLeft','1');p.set('dynamicHeight','1');
   var o=document.getElementById('tf'),f=o.cloneNode(false);o.parentNode.replaceChild(f,o);f.removeAttribute('src');
   f.setAttribute('data-tally-src','https://tally.so/embed/'+FORM+'?'+p.toString());
@@ -147,7 +138,7 @@ function loadForm(){document.getElementById('price').innerHTML=price()+'<br>결�
 function done(){gc('order-submitted','주문 접수');var id=S.oid;
   try{var L=JSON.parse(localStorage.getItem('ll-orders')||'[]');if(L.indexOf(id)<0)L.push(id);localStorage.setItem('ll-orders',JSON.stringify(L))}catch(e){}
   ['oid','ep1','ep2','ep3','ep4','must','letter','req','mode'].forEach(function(k){delete S[k]});save();
-  location.href='/o/?id='+id+'&new=1'}
+  location.href='/o/#'+id+'&new=1'}
 window.addEventListener('message',function(e){if(!/tally\.so$/.test((e.origin||'').replace(/^https?:\/\//,'')))return;
   var d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(x){return}}
   if(d&&d.event==='Tally.FormSubmitted')done()});

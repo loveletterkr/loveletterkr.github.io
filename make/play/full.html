@@ -1315,7 +1315,7 @@ function next() {
         const b = document.createElement('button'); b.className = 'opt'; b.textContent = label;
         b.onclick = e => {
           e.stopPropagation(); audio(); show('quiz', false); S.mode = 'play';
-          if (k === it.answer) { burst(); chime([784, 988, 1175]); S.queue = [{ type: 'line', who: it.host || A, expr: 'smile', text: it.right }, { type: 'photo', src: it.photo, caption: it.caption, bg: it.photoBg, cast: it.photoCast }].concat(S.queue); }
+          if (k === it.answer) { burst(); chime([784, 988, 1175]); S.queue = [{ type: 'line', who: it.host || A, expr: 'smile', text: it.right }].concat(S.queue); }
           else { tone(220, .35, 'triangle', .05); S.queue = [{ type: 'line', who: it.host || A, expr: 'sad', text: it.wrong }, it].concat(S.queue); }
           next();
         };
@@ -1459,7 +1459,7 @@ if(me&&m){m.textContent=B+'에게 공유하기 💌';m.removeAttribute('href');m
   m.onclick=function(e){e.preventDefault();var txt=B+'에게 주는 우리의 2026 💌\n'+link+(pw?'\n비밀번호: '+pw:'');
     if(navigator.share){navigator.share({title:'우리의 2026',text:txt}).catch(function(){})}
     else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){m.textContent='복사했어요! 카톡에 붙여넣기 💌'})}else prompt('복사해서 보내 주세요',txt)}}
-else{document.querySelectorAll('a[data-prefill]').forEach(function(x){x.href='/?src=gift';x.removeAttribute('target')});
+else{document.querySelectorAll('a[data-prefill]').forEach(function(x){x.href=/^sample/.test(oid)?'/make/?src=sample-end&v=5':'/?src=gift';x.removeAttribute('target')});
   if(m)m.textContent='나도 소중한 사람에게 만들어 주기 💌';if(sb)sb.textContent='카톡 대화로 만드는 우리만의 추억 퀴즈'}})();
 </script>
 </body></html>

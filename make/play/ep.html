@@ -1312,7 +1312,7 @@ function next() {
         const b = document.createElement('button'); b.className = 'opt'; b.textContent = label;
         b.onclick = e => {
           e.stopPropagation(); audio(); show('quiz', false); S.mode = 'play';
-          if (k === it.answer) { burst(); chime([784, 988, 1175]); S.queue = [{ type: 'line', who: it.host || A, expr: 'smile', text: it.right }, { type: 'photo', src: it.photo, caption: it.caption, bg: it.photoBg, cast: it.photoCast }].concat(S.queue); }
+          if (k === it.answer) { burst(); chime([784, 988, 1175]); S.queue = [{ type: 'line', who: it.host || A, expr: 'smile', text: it.right }].concat(S.queue); }
           else { tone(220, .35, 'triangle', .05); S.queue = [{ type: 'line', who: it.host || A, expr: 'sad', text: it.wrong }, it].concat(S.queue); }
           next();
         };

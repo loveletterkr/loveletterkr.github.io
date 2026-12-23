@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>우리 게임 미리보기 만들기 · 러브레터 게임</title>
+<meta name="description" content="30초면 돼요. 두 사람 캐릭터로 만든 러브레터 게임의 첫 장면을 바로 받아 보세요.">
+<meta property="og:title" content="우리 커플 게임, 첫 장면 미리보기">
+<meta property="og:description" content="30초면 두 사람 캐릭터로 게임 첫 장면이 나와요 💌">
+<meta property="og:image" content="https://loveletterkr.github.io/img/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#fff7f4;--ink:#3a2a2e;--sub:#8a6f72;--wine:#b8354c;--green:#173a2c;--line:#f0dcd6;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",-apple-system,"Apple SD Gothic Neo",sans-serif}
+.app{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:14px 18px 28px}
+.top{display:flex;align-items:center;gap:12px;height:40px}
+.back{border:0;background:none;font-size:15px;color:var(--sub);padding:6px 4px;cursor:pointer;visibility:hidden}
+.back.on{visibility:visible}
+.bar{flex:1;height:6px;background:#f1e2dd;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--wine);border-radius:9px;transition:width .35s}
+.cnt{font-size:12px;color:var(--sub);min-width:52px;text-align:right}
+.step{display:none;flex:1;flex-direction:column;animation:in .28s ease}
+.step.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+h1{font-family:"Gowun Batang",serif;font-size:26px;line-height:1.3;margin:26px 0 6px;text-wrap:balance}
+.hint{color:var(--sub);font-size:14px;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:16px 14px;font:inherit;font-size:16px;font-weight:500;color:var(--ink);text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px;transition:transform .12s,border-color .12s,background .12s}
+.opt .e{font-size:22px}
+.opt:active{transform:scale(.97)}
+.opt.sel{border-color:var(--wine);background:#fdeef0}
+.wide{grid-column:1/-1}
+label{display:block;font-size:14px;color:var(--sub);margin:4px 0 6px}
+input{width:100%;font:inherit;font-size:18px;padding:15px 16px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);outline:none;margin-bottom:14px}
+input:focus{border-color:var(--wine)}
+.next{margin-top:auto;border:0;background:var(--green);color:#fff;font:inherit;font-size:17px;font-weight:700;padding:16px;border-radius:14px;cursor:pointer;width:100%}
+.next:disabled{opacity:.35}
+.skip{border:0;background:none;color:var(--sub);font:inherit;font-size:14px;margin-top:10px;cursor:pointer;text-decoration:underline}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px;font:inherit;font-size:14px;color:var(--sub);cursor:pointer}
+.tab.on{border-color:var(--wine);color:var(--wine);font-weight:700;background:#fdeef0}
+.chars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ch{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:8px 4px 4px;cursor:pointer;aspect-ratio:3/4.4;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;transition:transform .12s}
+.ch img{width:88%;height:auto;display:block}
+.ch:active{transform:scale(.96)}
+.ch.sel{border-color:var(--wine);background:#fdeef0}
+.chars [hidden]{display:none}
+.load{align-items:center;justify-content:center;text-align:center}
+.pair{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:200px;margin:10px 0 18px}
+.pair img{height:190px;animation:bob 1.2s ease-in-out infinite}
+.pair img+img{animation-delay:.3s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.dots{display:inline-block;width:1.2em;text-align:left}
+.foot{font-size:12px;color:#b39a9c;text-align:center;margin-top:16px}
+.trust{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.trust span{font-size:12px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><button class="back" id="back">← 뒤로</button><div class="bar"><i id="bar"></i></div><div class="cnt" id="cnt"></div></div>
+
+  <!-- 1 -->
+  <section class="step" data-k="to">
+    <h1>누구에게 보낼 게임인가요?</h1>
+    <p class="hint">하나만 골라 주세요. 30초면 첫 장면이 나와요.</p>
+    <div class="grid">
+      <button class="opt" data-v="gf" data-g="f"><span class="e">💗</span>여자친구</button>
+      <button class="opt" data-v="bf" data-g="m"><span class="e">💙</span>남자친구</button>
+      <button class="opt" data-v="wife" data-g="f"><span class="e">💍</span>아내</button>
+      <button class="opt" data-v="husband" data-g="m"><span class="e">💍</span>남편</button>
+      <button class="opt" data-v="fiance" data-g=""><span class="e">💐</span>예비 신랑·신부</button>
+      <button class="opt" data-v="crush" data-g=""><span class="e">🌱</span>썸·짝사랑</button>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="step" data-k="p">
+    <h1>어떤 날에 보낼까요?</h1>
+    <p class="hint">게임 제목과 마지막 편지 분위기가 정해져요.</p>
+    <div class="grid">
+      <button class="opt" data-v="xmas"><span class="e">🎄</span>크리스마스</button>
+      <button class="opt" data-v="d100"><span class="e">💯</span>100일</button>
+      <button class="opt" data-v="anniv"><span class="e">🗓️</span>기념일</button>
+      <button class="opt" data-v="bday"><span class="e">🎂</span>생일</button>
+      <button class="opt" data-v="propose"><span class="e">💍</span>프로포즈</button>
+      <button class="opt" data-v="sorry"><span class="e">🤝</span>화해·사과</button>
+      <button class="opt wide" data-v="just"><span class="e">💌</span>그냥, 고마워서</button>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="step" data-k="names">
+    <h1>두 사람 이름을 알려 주세요</h1>
+    <p class="hint">게임 속에서 이렇게 불러요. 애칭도 좋아요.</p>
+    <label for="a">내 이름</label><input id="a" maxlength="10" placeholder="예: 민재" autocomplete="off">
+    <label for="b">연인 이름</label><input id="b" maxlength="10" placeholder="예: 도현" autocomplete="off" enterkeyhint="next">
+    <button class="next" id="nNames" disabled>다음</button>
+  </section>
+
+  <!-- 4 -->
+  <section class="step" data-k="d">
+    <h1>사귀기 시작한 날은요?</h1>
+    <p class="hint">게임 첫 화면에 들어가요. 완성된 게임의 비밀번호도 이 날짜가 돼요.</p>
+    <input id="d" type="date" max="2026-12-31">
+    <button class="next" id="nDate" disabled>다음</button>
+    <button class="skip" id="sDate">잘 모르겠어요, 건너뛸게요</button>
+  </section>
+
+  <!-- 5 -->
+  <section class="step" data-k="ca">
+    <h1 id="hA">나와 닮은 캐릭터를 골라 주세요</h1>
+    <p class="hint">완성 게임에서는 사진이나 인상착의대로 다시 그려 드려요.</p>
+    <div class="tabs"><button class="tab" data-g="f">여자</button><button class="tab" data-g="m">남자</button></div>
+    <div class="chars"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="step" data-k="cb">
+    <h1 id="hB">연인과 닮은 캐릭터는요?</h1>
+    <p class="hint">고르면 바로 첫 장면을 만들어 드려요.</p>
+    <div class="tabs"><button class="tab" data-g="f">여자</button><button class="tab" data-g="m">남자</button></div>
+    <div class="chars"></div>
+  </section>
+
+  <!-- loading -->
+  <section class="step load" data-k="load">
+    <div class="pair"><img id="pa" alt=""><img id="pb" alt=""></div>
+    <h1 style="margin-top:0">두 분 첫 장면 만드는 중<span class="dots" id="dots"></span></h1>
+    <p class="hint">잠시만요, 곧 게임이 열려요 💌</p>
+    <div class="trust"><span>무료 미리보기</span><span>회원가입 없음</span><span>입력한 내용은 이 기기에만</span></div>
+  </section>
+
+  <div class="foot">러브레터 게임 · 게임으로 보내는 연애편지</div>
+</div>
+<script>
+(function(){
+var F=['f1','f2','f3','f4','f5','f6'],M=['m1','m2','m3','m4','m5','m6'];
+var S={};try{S=JSON.parse(localStorage.getItem('ll-make')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('ll-make',JSON.stringify(S))}catch(e){}}
+var steps=[].slice.call(document.querySelectorAll('.step')),cur=0,N=6;
+function gc(path,title){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:path,title:title,event:true})}catch(e){}}
+function show(i){steps.forEach(function(s,j){s.classList.toggle('on',j===i)});cur=i;
+  document.getElementById('back').classList.toggle('on',i>0&&i<N);
+  var pct=Math.round(Math.min(i+1,N)/N*100);document.getElementById('bar').style.width=(i>=N?100:pct)+'%';
+  document.getElementById('cnt').textContent=i<N?(i+1)+' / '+N:'';
+  var k=steps[i].dataset.k; gc('make-step-'+(i+1)+'-'+k,'미리보기 만들기 '+(i+1)+'단계');
+  if(k==='names')setTimeout(function(){document.getElementById(S.a?'b':'a').focus()},250);
+  window.scrollTo(0,0);}
+function go(){show(cur+1)}
+document.getElementById('back').onclick=function(){if(cur>0)show(cur-1)};
+/* 1, 2: 탭하면 바로 다음 */
+[0,1].forEach(function(i){var st=steps[i],k=st.dataset.k;
+  st.querySelectorAll('.opt').forEach(function(b){if(S[k]===b.dataset.v)b.classList.add('sel');
+    b.onclick=function(){st.querySelectorAll('.opt').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');S[k]=b.dataset.v;if(k==='to')S.gb=b.dataset.g||S.gb||'';save();setTimeout(go,180)}})});
+/* 3: 이름 */
+var a=document.getElementById('a'),b=document.getElementById('b'),nN=document.getElementById('nNames');
+a.value=S.a||'';b.value=S.b||'';
+function chk(){nN.disabled=!(a.value.trim()&&b.value.trim())}chk();
+a.oninput=b.oninput=chk;
+a.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();b.focus()}};
+b.onkeydown=function(e){if(e.key==='Enter'&&!nN.disabled){e.preventDefault();nN.click()}};
+nN.onclick=function(){S.a=a.value.trim().slice(0,10);S.b=b.value.trim().slice(0,10);save();
+  document.getElementById('hB').textContent=S.b+' 님과 닮은 캐릭터는요?';go()};
+/* 4: 날짜 */
+var d=document.getElementById('d'),nD=document.getElementById('nDate');d.value=S.d||'';
+d.max=new Date().toISOString().slice(0,10);
+function chkD(){nD.disabled=!d.value}chkD();d.oninput=d.onchange=chkD;
+nD.onclick=function(){S.d=d.value;save();go()};
+document.getElementById('sDate').onclick=function(){S.d='';save();go()};
+/* 5, 6: 캐릭터 */
+function chars(i,key,defG){var st=steps[i],box=st.querySelector('.chars'),tabs=st.querySelectorAll('.tab');
+  box.innerHTML='';F.concat(M).forEach(function(c){var el=document.createElement('button');el.className='ch';el.dataset.c=c;el.dataset.g=c[0];
+    el.innerHTML='<img src="presets/'+c+'_t.webp" alt="캐릭터 '+c+'" loading="lazy">';
+    el.onclick=function(){box.querySelectorAll('.ch').forEach(function(x){x.classList.remove('sel')});el.classList.add('sel');S[key]=c;save();setTimeout(key==='ca'?go:finish,200)};box.appendChild(el)});
+  function tab(g){tabs.forEach(function(t){t.classList.toggle('on',t.dataset.g===g)});box.querySelectorAll('.ch').forEach(function(x){x.hidden=x.dataset.g!==g})}
+  tabs.forEach(function(t){t.onclick=function(){tab(t.dataset.g)}});
+  tab(S[key]?S[key][0]:defG);
+  if(S[key]){var s=box.querySelector('[data-c="'+S[key]+'"]');if(s)s.classList.add('sel')}}
+var gb=S.gb||'m', ga=gb==='f'?'m':'f';
+chars(4,'ca',S.ca?S.ca[0]:ga);
+/* 6단계 탭 기본값은 1단계 선택을 따라감 */
+var obs=new MutationObserver(function(){if(steps[5].classList.contains('on')){chars(5,'cb',S.cb?S.cb[0]:(S.gb||'m'))}});
+obs.observe(steps[5],{attributes:true,attributeFilter:['class']});
+if(S.b)document.getElementById('hB').textContent=S.b+' 님과 닮은 캐릭터는요?';
+function finish(){show(6);
+  document.getElementById('pa').src='presets/'+S.ca+'.webp';document.getElementById('pb').src='presets/'+S.cb+'.webp';
+  var n=0,dt=document.getElementById('dots'),iv=setInterval(function(){n=(n+1)%4;dt.textContent='.'.repeat(n)},350);
+  gc('make-preview','미리보기 완성');
+  var q=new URLSearchParams();q.set('a',S.a);q.set('b',S.b);if(S.d)q.set('d',S.d);q.set('ca',S.ca);q.set('cb',S.cb);q.set('p',S.p||'just');
+  var src=new URLSearchParams(location.search).get('src');if(src)q.set('src',src);
+  setTimeout(function(){clearInterval(iv);location.href='play/?'+q.toString()},1900)}
+show(0);
+})();
+</script>
+<script data-goatcounter="https://loveletterkr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

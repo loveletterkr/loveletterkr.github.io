@@ -140,7 +140,7 @@ const GAME = (() => {
   /* 첫 화 미리보기: 서버가 카톡 대화로 만든 첫 화(ep)를 sessionStorage에서 읽는다 */
   const Q = new URLSearchParams(location.search), oid = (Q.get('oid') || '').replace(/[^a-z0-9]/g, '');
   let D = null; try { D = JSON.parse(sessionStorage.getItem('ll-full-' + oid) || 'null'); } catch (e) {}
-  if (!D || !D.ep || !D.full) { location.replace('../ep/?full=1&oid=' + oid); throw new Error('no data'); }
+  if (!D || !D.ep || !D.full) { location.replace('../ep/?full=1' + (Q.get('me') ? '&me=1' : '') + '&oid=' + oid); throw new Error('no data'); }
   window.LL_OID = oid;
   const clean = (v, d) => ((v || '').replace(/[<>]/g, '').trim().slice(0, 10)) || d;
   const A = clean(D.a, '나'), B = clean(D.b, '너');

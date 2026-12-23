@@ -48,12 +48,12 @@ function go(d){if(!d.hasChar)return open_(d);
 var tries=0,posted=false;
 function poll(){tries++;if(tries>70)return fail('조금 더 걸리고 있어요');
   if(FULL){fetch(API+'/full?oid='+oid,{method:'POST'}).then(function(r){return r.json()}).then(function(d){
-    if(d.ca&&d.cb){var im=document.querySelectorAll('#pair img');im[0].src='../presets/'+d.ca+'.webp';im[1].src='../presets/'+d.cb+'.webp'}
+    if(d.ca&&d.cb){var im=document.querySelectorAll('#pair img');var pp=d.sty==='3d'?'../presets3d/':'../presets/';im[0].src=pp+d.ca+'.webp';im[1].src=pp+d.cb+'.webp'}
     if(d.status==='done'&&d.full)return go(d);
     if(d.status==='unpaid'||d.status==='none')return fail('아직 열 수 없는 게임이에요');
     setTimeout(poll,3000)}).catch(function(){setTimeout(poll,4000)});return}
   fetch(API+'/preview?oid='+oid,{method:posted?'GET':'POST'}).then(function(r){return r.json()}).then(function(d){
-    if(d.ca&&d.cb){var im=document.querySelectorAll('#pair img');im[0].src='../presets/'+d.ca+'.webp';im[1].src='../presets/'+d.cb+'.webp'}
+    if(d.ca&&d.cb){var im=document.querySelectorAll('#pair img');var pp=d.sty==='3d'?'../presets3d/':'../presets/';im[0].src=pp+d.ca+'.webp';im[1].src=pp+d.cb+'.webp'}
     if(d.status==='ready'&&d.ep)return go(d);
     if(d.status==='queued'||d.status==='working')posted=d.status==='working';
     if(d.status==='error')posted=false;

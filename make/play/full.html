@@ -154,10 +154,10 @@ const GAME = (() => {
   const wa = w => w + (has(w) ? '과' : '와');
   const both = [[A, 'left'], [B, 'right']];
   let PC = {}; try { PC = JSON.parse(sessionStorage.getItem('ll-ch-' + oid) || '{}'); } catch (e) {}
-  const ch = (k, w) => PC[w] ? ({ img: PC[w], gender: k[0], h: 1.02, hair: '#3d3542', iris: '#7a5a50', top: '#eee', topType: 'shirt', hairStyle: 'long' }) : ({ img: '../presets/' + k + '.webp', gender: k[0], h: k[0] === 'f' ? 0.96 : 1.06, hair: '#3d3542', iris: '#7a5a50', top: '#eee', topType: 'shirt', hairStyle: 'long' });
+  const ch = (k, w) => PC[w] ? ({ img: PC[w], gender: k[0], h: 1.02, hair: '#3d3542', iris: '#7a5a50', top: '#eee', topType: 'shirt', hairStyle: 'long' }) : ({ img: (D.sty === '3d' ? '../presets3d/' : '../presets/') + k + '.webp', gender: k[0], h: k[0] === 'f' ? 0.96 : 1.06, hair: '#3d3542', iris: '#7a5a50', top: '#eee', topType: 'shirt', hairStyle: 'long' });
   const E = D.ep, BG = ['hangang', 'bookclub', 'cvs', 'xmas', 'cafe', 'campus', 'office', 'street', 'home', 'kitchen', 'restaurant', 'pocha', 'park', 'beach', 'mountain', 'amusement', 'movie', 'karaoke', 'travel', 'subway', 'snow', 'hospital'];
-  const bgImages = {}; BG.forEach(b => { bgImages[b + '0'] = 'bg/' + b + '_empty.jpg'; });
-  const BGK = k => { k = String(k || 'cafe').toLowerCase().replace(/[^a-z0-9_]/g, ''); if (BG.indexOf(k) < 0) bgImages[k + '0'] = (window.LL_API || 'https://loveletter.ssyoee.workers.dev') + '/bgimg?k=' + k; return k + '0'; };
+  const bgImages = {}; BG.forEach(b => { bgImages[b + '0'] = (D.sty === '3d' ? 'bg3d/' : 'bg/') + b + '_empty.jpg'; });
+  const BGK = k => { k = String(k || 'cafe').toLowerCase().replace(/[^a-z0-9_]/g, ''); if (BG.indexOf(k) < 0) bgImages[k + '0'] = (window.LL_API || 'https://loveletter.ssyoee.workers.dev') + '/bgimg?k=' + k + (D.sty === '3d' ? '&s=3d' : ''); return k + '0'; };
   const bg = BGK(E.bg);
   const who = w => w === 'A' ? A : w === 'B' ? B : null;
   const mk = (S, no) => {

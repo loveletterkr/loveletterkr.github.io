@@ -192,7 +192,7 @@ document.getElementById('sDate').onclick=function(){S.d='';save();go()};
 /* 5, 6: 캐릭터 */
 function chars(i,key,defG){var st=steps[i],box=st.querySelector('.chars'),tabs=st.querySelectorAll('.tab');
   box.innerHTML='';F.concat(M).forEach(function(c){var el=document.createElement('button');el.className='ch';el.dataset.c=c;el.dataset.g=c[0];
-    el.innerHTML='<img src="presets/'+c+'_t.webp" alt="캐릭터 '+c+'" loading="lazy">';
+    el.innerHTML='<img src="'+(Date.now()>=Date.parse('2026-12-26T00:00:00+09:00')||/[?&]s3d/.test(location.search)?'presets3d/':'presets/')+c+'_t.webp" alt="캐릭터 '+c+'" loading="lazy">';
     el.onclick=function(){box.querySelectorAll('.ch').forEach(function(x){x.classList.remove('sel')});el.classList.add('sel');S[key]=c;save();setTimeout(key==='ca'?go:finish,200)};box.appendChild(el)});
   function tab(g){tabs.forEach(function(t){t.classList.toggle('on',t.dataset.g===g)});box.querySelectorAll('.ch').forEach(function(x){x.hidden=x.dataset.g!==g})}
   tabs.forEach(function(t){t.onclick=function(){tab(t.dataset.g)}});

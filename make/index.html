@@ -198,7 +198,7 @@ if(S.b)document.getElementById('hB').textContent=S.b+' 님과 닮은 캐릭터�
 function finish(){gc('make-chars-done','캐릭터 선택 완료');
   var q=new URLSearchParams();q.set('a',S.a);q.set('b',S.b);if(S.d)q.set('d',S.d);q.set('ca',S.ca);q.set('cb',S.cb);q.set('p',S.p||'just');
   var src=new URLSearchParams(location.search).get('src');if(src)q.set('src',src);
-  location.href='order/?'+q.toString()}
+  location.href='order/?v=5&'+q.toString()}
 /* 주문번호: 사진·대화를 같은 주문으로 묶는다 */
 if(!S.oid){var cc='abcdefghjkmnpqrstuvwxyz23456789',oo='',rr=new Uint8Array(10);crypto.getRandomValues(rr);for(var q=0;q<10;q++)oo+=cc[rr[q]%cc.length];S.oid=oo;save()}
 /* 5: 사진 */

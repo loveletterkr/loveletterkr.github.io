@@ -52,10 +52,10 @@ function render(D){var st=D.status==='making'?'paid':D.status,s=ST.indexOf(st);i
   document.getElementById('tl').innerHTML=LB.map(function(l,i){var c=i<s||st==='done'?'done':i===s?'now':'';return '<li class="'+c+'"><i>'+(c==='done'?'✓':i+1)+'</i><span>'+l+'</span></li>'}).join('');
   var h='',P=window.LL_PAY||{},fix='https://tally.so/r/0VP1bN?oid='+id;
   if(D.note)h+='<div class="box"><p>'+esc(D.note)+'</p></div>';
-  if(st==='received')h+='<div class="box"><h2>첫 화를 만들고 있어요</h2><p>카톡 대화에서 두 분만의 순간을 골라 첫 화를 만들고 있어요. <b>24시간 안에</b> 이 페이지와 이메일로 보내 드려요.</p></div>';
+  if(st==='received')h+=D.auto?'<div class="box"><h2>첫 화를 만들 준비가 됐어요</h2><p>카톡 대화에서 두 분이 처음 만난 날을 골라 첫 화를 만들어요. 1분 정도 걸려요.</p><a class="btn wine" href="/make/ep/?oid='+id+'" data-g="preview-make">첫 화 바로 보기</a></div>':'<div class="box"><h2>첫 화를 만들고 있어요</h2><p>카톡 대화에서 두 분만의 순간을 골라 첫 화를 만들고 있어요. 이 페이지와 이메일로 보내 드려요.</p></div>';
   if(st==='preview'){
     h+='<div class="box"><h2>첫 화가 도착했어요 🎮</h2><p>두 분 이야기로 만든 첫 화예요. 먼저 해 보세요.</p>'+
-      (D.preview?'<a class="btn wine" href="'+esc(D.preview)+'" target="_blank" rel="noopener" data-g="preview-open">첫 화 해 보기</a>':'')+
+      (D.preview?'<a class="btn wine" href="'+esc(D.preview)+'" data-g="preview-open">첫 화 해 보기</a>':'')+
       (D.pw?'<p style="margin-top:10px">비밀번호 <span class="oid">'+esc(D.pw)+'</span></p>':'')+'</div>';
     h+='<div class="box"><h2>나머지 이야기 열기</h2><p>'+(D.left?esc(D.left):'고백, 잊지 못할 순간, 그리고 마지막 편지까지')+' 이어지는 전체 게임이에요.<br>완성 게임 <b style="color:#3a2a2e">'+esc(P.price)+'</b> · 카드 결제<br>결제 화면의 <b>연락처</b>에 주문할 때 적은 <b>휴대폰 번호</b>를 넣어 주세요.</p>'+
       (P.url?'<a class="btn" id="pay" href="'+esc(P.url)+'" target="_blank" rel="noopener">결제하고 나머지 열기</a>':'<p><b>결제 링크를 준비하고 있어요.</b></p>')+
@@ -80,7 +80,14 @@ Promise.all([cs.digest('SHA-256',E.encode('f:'+id)),cs.digest('SHA-256',E.encode
   var f=hex(r[0]).slice(0,32);
   return fetch('/o/data/'+f+'.json?t='+Date.now(),{cache:'no-store'}).then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(j){
     return cs.importKey('raw',r[1],'AES-GCM',false,['decrypt']).then(function(k){return cs.decrypt({name:'AES-GCM',iv:b64(j.iv)},k,b64(j.ct))})}).then(function(pt){return JSON.parse(new TextDecoder().decode(pt))})
-}).catch(function(){return{status:'received'}}).then(render);
+}).catch(function(){return{status:'received'}}).then(function(D){
+  var API=window.LL_API;if(!API||(D.status&&D.status!=='received'))return render(D);
+  render(D);
+  fetch(API+'/preview?oid='+id).then(function(r){return r.json()}).then(function(w){
+    if(w.a&&!D.a){D.a=w.a;D.b=w.b}
+    if(w.status==='ready'){D.status='preview';D.preview='/make/ep/?oid='+id}
+    else if(w.status==='queued'||w.status==='working'){D.status='received';D.auto=true}
+    render(D)}).catch(function(){})});
 })();
 </script>
 <script data-goatcounter="https://loveletterkr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

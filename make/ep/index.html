@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>첫 화 만드는 중 · 러브레터 게임</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../app.css">
+<script src="/o/config.js"></script>
+</head>
+<body>
+<div class="app" style="justify-content:center;text-align:center">
+  <div class="pair" id="pair"><img src="../presets/f2.webp" alt=""><img src="../presets/m3.webp" alt=""></div>
+  <h1 id="h">두 분 첫 화를 만들고 있어요<span class="dots" id="dots"></span></h1>
+  <p class="hint" id="msg">카톡 대화에서 처음 만난 날을 찾고 있어요. 1분 정도 걸려요.</p>
+  <a class="btn ghost" id="back" href="/o/" style="display:none">내 주문으로 돌아가기</a>
+</div>
+<script>
+(function(){
+var oid=(new URLSearchParams(location.search).get('oid')||'').replace(/[^a-z0-9]/g,''),API=window.LL_API||'';
+var n=0,dt=document.getElementById('dots');setInterval(function(){n=(n+1)%4;dt.textContent='.'.repeat(n)},400);
+document.getElementById('back').href='/o/#'+oid;
+var MSG=['카톡 대화에서 처음 만난 날을 찾고 있어요.','둘만 아는 작은 디테일로 퀴즈를 만들고 있어요.','장면을 그리고 있어요. 거의 다 됐어요!'],mi=0;
+setInterval(function(){mi=(mi+1)%MSG.length;document.getElementById('msg').textContent=MSG[mi]},6000);
+function fail(t){document.getElementById('h').textContent=t;document.getElementById('msg').textContent='잠시 뒤 \'내 주문\' 페이지에서 다시 열어 주세요. 이메일로도 알려 드릴게요.';document.getElementById('back').style.display='block'}
+if(!oid||!API){fail('첫 화를 준비하고 있어요');return}
+function go(d){try{sessionStorage.setItem('ll-ep-'+oid,JSON.stringify(d))}catch(e){}location.replace('../play/ep.html?oid='+oid)}
+var tries=0,posted=false;
+function poll(){tries++;if(tries>40)return fail('조금 더 걸리고 있어요');
+  fetch(API+'/preview?oid='+oid,{method:posted?'GET':'POST'}).then(function(r){return r.json()}).then(function(d){
+    if(d.ca&&d.cb){var im=document.querySelectorAll('#pair img');im[0].src='../presets/'+d.ca+'.webp';im[1].src='../presets/'+d.cb+'.webp'}
+    if(d.status==='ready'&&d.ep)return go(d);
+    if(d.status==='queued'||d.status==='working')posted=d.status==='working';
+    if(d.status==='error')posted=false;
+    setTimeout(poll,d.status==='none'?3000:2500)}).catch(function(){setTimeout(poll,4000)})}
+poll();
+})();
+</script>
+</body>
+</html>

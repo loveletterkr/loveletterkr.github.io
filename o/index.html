@@ -48,7 +48,7 @@ function render(D){var s=ST.indexOf(D.status);if(s<0)s=0;
   var h='';
   if(D.note)h+='<div class="box"><p>'+esc(D.note)+'</p></div>';
   if(D.status==='received'){var P=window.LL_PAY||{},sale=Date.now()<Date.parse(P.saleEnd||0),pu=sale&&P.url_sale?P.url_sale:P.url,pr=sale?P.price_sale:P.price;
-    h+='<div class="box"><h2>결제하기</h2><p>완성 게임 <b style="color:#3a2a2e">'+esc(pr)+'</b> · 카드 결제<br>결제할 때 <b>구매자 이름</b> 칸에 주문번호 <span class="oid">'+id+'</span> 를 함께 적어 주세요. (예: 김민재 '+id+')</p>'+
+    h+='<div class="box"><h2>결제하기</h2><p>완성 게임 <b style="color:#3a2a2e">'+esc(pr)+'</b> · 카드 결제<br>결제 화면의 <b>연락처</b>에 주문할 때 적은 <b>휴대폰 번호</b>를 넣어 주세요. 그 번호로 주문을 찾아요.</p>'+
       (pu?'<a class="btn wine" id="pay" href="'+esc(pu)+'" target="_blank" rel="noopener">카드로 결제하기</a><p style="margin-top:10px">결제가 확인되면 이 페이지가 \'결제 확인\'으로 바뀌고, 24시간 안에 완성돼요.</p>':'<p><b>결제 링크를 준비하고 있어요.</b> 곧 이 페이지와 이메일로 안내해 드릴게요.</p>')+'</div>'}
   if(D.status==='paid')h+='<div class="box"><h2>결제가 확인됐어요 🙏</h2><p>지금 두 분 캐릭터 시안을 그리고 있어요. 다 되면 이 페이지에 올라와요.</p></div>';
   if(D.status==='sample'){var f='https://tally.so/r/0VP1bN?oid='+id;

@@ -130,13 +130,12 @@ Object.keys(all).forEach(function(k){var st=all[k],ta=st.querySelector('textarea
   nx.onclick=function(){S[k]=ta.value.trim();save();next()};
   if(sk)sk.onclick=function(){S[k]='';save();next()};
   st.querySelectorAll('.chips button').forEach(function(b){b.onclick=function(){ta.value=(ta.value?ta.value.trim()+' ':'')+b.textContent;ta.oninput()}})});
-function price(){var now=Date.now(),end=Date.parse('2026-12-26T00:00:00+09:00');
-  return now<end?'완성 게임 <b>9,900원</b> <s>19,900원</s> · 크리스마스 특가':'완성 게임 <b>19,900원</b>'}
+function price(){return '완성 게임 <b>14,900원</b>'}
 var loaded=false;
 function loadForm(){document.getElementById('price').innerHTML=price()+'<br>결제는 다음 화면에서 카드로 해요. 결제 확인 후 24시간 안에 완성돼요.';
   if(loaded===S.mode)return;loaded=S.mode;
   var p=new URLSearchParams();p.set('oid',S.oid);p.set('who',S.to||'');p.set('mode',S.mode);
-  document.getElementById('sendHint').textContent=S.mode==='kakao'?'내보낸 카톡 대화 파일을 올리고, 완성 소식을 받을 이메일을 적어 주세요.':'완성 소식을 받을 이메일을 적어 주세요.';
+  document.getElementById('sendHint').textContent=S.mode==='kakao'?'카톡 대화 파일을 올리고, 이메일과 결제할 휴대폰 번호를 적어 주세요.':'완성 소식을 받을 이메일과 결제할 휴대폰 번호를 적어 주세요.';
   (S.mode==='kakao'?['a','b','d','p','ca','cb','must','letter','req','src']:['a','b','d','p','ca','cb','ep1','ep2','ep3','ep4','letter','req','src']).forEach(function(k){if(S[k])p.set(k,S[k])});
   p.set('hideTitle','1');p.set('transparentBackground','1');p.set('alignLeft','1');p.set('dynamicHeight','1');
   var o=document.getElementById('tf'),f=o.cloneNode(false);o.parentNode.replaceChild(f,o);f.removeAttribute('src');

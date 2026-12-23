@@ -68,7 +68,7 @@ function render(D){var st=D.status==='making'?'paid':D.status,s=ST.indexOf(st);i
       (D.pw?'<p style="margin-top:12px">비밀번호 <span class="oid">'+esc(D.pw)+'</span></p>':'')+
       '<button class="btn ghost" id="share">링크·비밀번호 함께 복사</button>'+
       ((D.rev||0)<(D.revMax||1)?'<div id="rvBox" style="margin-top:16px;text-align:left"><p><b>바꾸고 싶은 부분이 있나요?</b> 1회 무료로 바로 고쳐 드려요.</p><textarea id="rvT" rows="4" maxlength="1000" style="width:100%;box-sizing:border-box;border-radius:12px;border:1px solid #ddd;padding:12px;font:inherit" placeholder="예) 두 번째 추억 퀴즈를 그날 먹은 음식으로 바꿔 주세요 / 편지 마지막에 \'내년엔 제주도 가자\'를 넣어 주세요"></textarea><button class="btn ghost" id="rvB" style="width:100%">수정 반영하기</button><p id="rvM" style="font-size:14px"></p></div>':'<p style="margin-top:12px">✏️ 수정이 반영됐어요'+(D.revSum?': '+esc(D.revSum):'')+'</p>')+
-      (D.deleted?'<p style="margin-top:12px">🔒 보내 주신 카톡 대화와 이야기는 약속대로 삭제했어요.</p>':'')+'</div>'}
+      '<a class="btn ghost" href="https://tally.so/r/BEBjxA?oid='+id+'" target="_blank" rel="noopener" data-g="review" style="margin-top:12px">선물 전하고 후기 남기기 💌</a>'+(D.deleted?'<p style="margin-top:12px">🔒 보내 주신 카톡 대화와 이야기는 약속대로 삭제했어요.</p>':'')+'</div>'}
   M.innerHTML=h;
   M.querySelectorAll('[data-g]').forEach(function(a){a.addEventListener('click',function(){gc('order-'+a.dataset.g,a.textContent)})});
   var p=document.getElementById('pay');if(p)p.addEventListener('click',function(){gc('order-pay','결제하기 클릭')});

@@ -126,7 +126,7 @@ function loadForm(box,pr){document.getElementById(pr).innerHTML=price();
 function done(){gc('order-submitted','주문 접수');var id=S.oid;
   try{var L=JSON.parse(localStorage.getItem('ll-orders')||'[]');if(L.indexOf(id)<0)L.push(id);localStorage.setItem('ll-orders',JSON.stringify(L))}catch(e){}
   ['oid','ep1','ep2','ep3','ep4','mode'].forEach(function(k){delete S[k]});save();
-  location.href='/o/#'+id+'&new=1'}
+  location.href='/make/ep/?oid='+id}
 window.addEventListener('message',function(e){if(!/tally\.so$/.test((e.origin||'').replace(/^https?:\/\//,'')))return;
   var d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(x){return}}
   if(!d)return;if(d.event==='Tally.FormSubmitted')done();

@@ -36,7 +36,7 @@ if(!id){var L=[];try{L=JSON.parse(localStorage.getItem('ll-orders')||'[]')}catch
 try{var L2=JSON.parse(localStorage.getItem('ll-orders')||'[]');if(L2.indexOf(id)<0){L2.push(id);localStorage.setItem('ll-orders',JSON.stringify(L2))}}catch(e){}
 document.getElementById('oid').textContent=id;
 var url=location.origin+'/o/#'+id;
-document.getElementById('copy').onclick=function(){var b=this;function ok(){b.textContent='복사했어요 ✓'}
+var cpb=document.getElementById('copy');if(cpb)cpb.onclick=function(){var b=this;function ok(){b.textContent='복사했어요 ✓'}
   if(navigator.clipboard)navigator.clipboard.writeText(url).then(ok,function(){prompt('주소를 복사해 주세요',url)});else prompt('주소를 복사해 주세요',url)};
 if(isNew)document.getElementById('banner').innerHTML='<div class="banner">접수됐어요 💌 올해 추억 TOP 3를 골라 <b>첫 번째 추억</b>부터 열어 드릴게요.</div>';
 if(isFb)document.getElementById('banner').innerHTML='<div class="banner">말씀 잘 받았어요. 반영해서 이 페이지에 다시 올려 드릴게요.</div>';
